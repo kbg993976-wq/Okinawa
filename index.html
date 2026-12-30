@@ -1,0 +1,2266 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B6E8A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>OKINAWA — 오키나와 3박 4일 리조트 매거진 가이드</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ocean-deep: #0B6E8A;
+      --ocean-bright: #1BA6C4;
+      --ocean-mist: #E7F5F8;
+      --ocean-pale: #F1FAFC;
+      --sand-bg: #FAF8F4;
+      --sand-card: #FFFFFF;
+      --sand-line: #ECE7DC;
+      --sand-soft: #F4F0E7;
+      --coral: #E87158;
+      --coral-soft: #FDEEE9;
+      --coral-dark: #C9563E;
+      --navy: #102A3A;
+      --navy-mid: #314D5E;
+      --navy-muted: #5F7685;
+      --ok-bg: #E6F6EE;
+      --ok-text: #116D43;
+      --warn-bg: #FEF4E2;
+      --warn-text: #9C5A08;
+      --shadow-sm: 0 2px 10px rgba(16, 42, 58, 0.05);
+      --shadow-md: 0 10px 28px rgba(11, 110, 138, 0.10);
+      --shadow-lg: 0 18px 42px rgba(11, 110, 138, 0.14);
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 26px;
+      --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --sans: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background:
+        radial-gradient(circle at 8% 0%, rgba(27, 166, 196, 0.09), transparent 36%),
+        radial-gradient(circle at 95% 18%, rgba(232, 113, 88, 0.07), transparent 32%),
+        var(--sand-bg);
+      color: var(--navy);
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+    /* Desktop Top Nav */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 248, 244, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--sand-line);
+    }
+    .top-nav-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .brand-en {
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 1.5rem;
+      letter-spacing: 0.14em;
+      color: var(--ocean-deep);
+      line-height: 1;
+    }
+    .brand-ko {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--navy-muted);
+      letter-spacing: 0.02em;
+    }
+    .desktop-tabs {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: var(--sand-soft);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--sand-line);
+    }
+    .desk-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--navy-mid);
+      transition: all 0.2s ease;
+    }
+    .desk-tab:hover { color: var(--ocean-deep); }
+    .desk-tab.active {
+      background: var(--ocean-deep);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(11, 110, 138, 0.25);
+    }
+    .offline-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--ocean-mist);
+      color: var(--ocean-deep);
+      white-space: nowrap;
+    }
+    .offline-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #1BA6C4;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 18px 16px calc(96px + env(safe-area-inset-bottom));
+    }
+
+    .tab-panel { display: none; animation: panelIn 0.28s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes panelIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Banner */
+    .hero {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: linear-gradient(135deg, #07536A 0%, #0B6E8A 42%, #1BA6C4 86%, #45C2D3 100%);
+      color: #FFFFFF;
+      padding: 34px 24px 56px;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 20px;
+    }
+    .hero-svg-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .hero-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .mag-kicker {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 0.98rem;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.9);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dday-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.03em;
+    }
+    .dday-badge .dot-coral {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #FF9C84;
+      box-shadow: 0 0 0 4px rgba(232, 113, 88, 0.32);
+    }
+    .hero-title-en {
+      font-family: var(--serif);
+      font-size: clamp(2.8rem, 9vw, 4.9rem);
+      font-weight: 600;
+      line-height: 0.95;
+      letter-spacing: 0.12em;
+      margin: 0;
+    }
+    .hero-title-ko {
+      font-size: clamp(1.2rem, 3.5vw, 1.65rem);
+      font-weight: 700;
+      margin: 6px 0 0;
+      letter-spacing: -0.02em;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.92);
+      margin-top: 4px;
+    }
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .hero-route-strip {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: rgba(16, 42, 58, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      width: fit-content;
+      max-width: 100%;
+    }
+    .hero-route-strip strong { color: #FFE3DC; font-weight: 700; }
+
+    /* Section Headings */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 26px 0 12px;
+    }
+    .section-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .section-en {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--ocean-deep);
+      font-weight: 600;
+    }
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--navy);
+    }
+    .section-sub {
+      font-size: 0.82rem;
+      color: var(--navy-muted);
+    }
+
+    /* Quick Action Buttons */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .quick-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--sand-card);
+      border: 1px solid var(--sand-line);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .quick-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--ocean-bright);
+      box-shadow: var(--shadow-md);
+    }
+    .quick-btn.primary {
+      background: linear-gradient(135deg, var(--coral), #DC6046);
+      border-color: transparent;
+      color: #FFFFFF;
+    }
+    .quick-btn.primary .quick-desc { color: rgba(255, 255, 255, 0.88); }
+    .quick-btn.primary .quick-icon { background: rgba(255, 255, 255, 0.2); color: #FFFFFF; }
+    .quick-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .quick-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--ocean-mist);
+      color: var(--ocean-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .quick-title { font-size: 0.94rem; font-weight: 700; display: block; }
+    .quick-desc { font-size: 0.78rem; color: var(--navy-muted); display: block; margin-top: 1px; }
+
+    /* Status Badge Grid */
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .status-card {
+      background: var(--sand-card);
+      border: 1px solid var(--sand-line);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .status-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .status-name { font-size: 0.88rem; font-weight: 700; color: var(--navy); }
+    .status-detail { font-size: 0.76rem; color: var(--navy-muted); }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.71rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .pill-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .pill-warn { background: var(--warn-bg); color: var(--warn-text); }
+    .pill-ocean { background: var(--ocean-mist); color: var(--ocean-deep); }
+    .pill-coral { background: var(--coral-soft); color: var(--coral-dark); }
+    .pill-neutral { background: var(--sand-soft); color: var(--navy-mid); }
+
+    /* Trip Summary Cards */
+    .day-overview-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .day-overview-card {
+      background: var(--sand-card);
+      border: 1px solid var(--sand-line);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      text-align: left;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s ease, border-color 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+    .day-overview-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: linear-gradient(180deg, var(--ocean-bright), var(--ocean-deep));
+    }
+    .day-overview-card.coral-accent::before {
+      background: linear-gradient(180deg, #F39B84, var(--coral));
+    }
+    .day-overview-card:hover { transform: translateY(-2px); border-color: var(--ocean-bright); }
+    .day-ov-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .day-ov-num {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ocean-deep);
+    }
+    .day-ov-date { font-size: 0.78rem; color: var(--navy-muted); font-weight: 600; }
+    .day-ov-title { font-size: 0.96rem; font-weight: 700; color: var(--navy); }
+    .day-ov-desc { font-size: 0.81rem; color: var(--navy-mid); line-height: 1.5; }
+    .day-ov-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--ocean-deep);
+      font-weight: 600;
+      padding-top: 6px;
+      border-top: 1px dashed var(--sand-line);
+    }
+
+    /* Callout Card */
+    .magazine-callout {
+      background: linear-gradient(135deg, #F0F9FB 0%, #FAF8F4 100%);
+      border: 1px solid #CFE8EE;
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-top: 18px;
+    }
+    .callout-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .callout-title { font-size: 1rem; font-weight: 700; margin: 2px 0 4px; color: var(--navy); }
+    .callout-body { font-size: 0.84rem; color: var(--navy-mid); margin: 0; }
+    .callout-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+
+    /* Budget KPI Strip */
+    .budget-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .kpi-mini {
+      background: var(--sand-card);
+      border: 1px solid var(--sand-line);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+    .kpi-mini-label { font-size: 0.75rem; color: var(--navy-muted); }
+    .kpi-mini-val { font-size: 1.08rem; font-weight: 700; color: var(--navy); margin-top: 2px; }
+    .kpi-mini-sub { font-size: 0.72rem; color: var(--ocean-deep); margin-top: 2px; }
+
+    /* Day Filter Chips */
+    .chip-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 2px 10px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .chip-bar::-webkit-scrollbar { display: none; }
+    .chip {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--sand-card);
+      border: 1px solid var(--sand-line);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--navy-mid);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.16s ease;
+    }
+    .chip.active {
+      background: var(--ocean-deep);
+      border-color: var(--ocean-deep);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(11, 110, 138, 0.22);
+    }
+
+    /* Timeline */
+    .day-section { margin-bottom: 26px; }
+    .day-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(90deg, var(--ocean-deep), var(--ocean-bright));
+      color: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .day-banner.coral {
+      background: linear-gradient(90deg, #0B6E8A 0%, #1BA6C4 68%, #E87158 100%);
+    }
+    .day-banner-title { font-size: 1.05rem; font-weight: 700; margin: 0; }
+    .day-banner-sub { font-size: 0.78rem; opacity: 0.9; margin-top: 2px; }
+    .day-banner-cost {
+      text-align: right;
+      font-size: 0.76rem;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 6px 10px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+    .timeline-list {
+      position: relative;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .timeline-list::before {
+      content: '';
+      position: absolute;
+      left: 5px;
+      top: 10px;
+      bottom: 10px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--ocean-bright), var(--sand-line));
+    }
+    .t-card {
+      position: relative;
+      background: var(--sand-card);
+      border: 1px solid var(--sand-line);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .t-card::before {
+      content: '';
+      position: absolute;
+      left: -17px;
+      top: 19px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--sand-bg);
+      border: 2.5px solid var(--ocean-bright);
+    }
+    .t-card.highlight-action::before { border-color: var(--coral); background: var(--coral); }
+    .t-card.highlight-action {
+      border-color: #F2B5A7;
+      background: linear-gradient(180deg, #FFF9F7 0%, #FFFFFF 100%);
+    }
+    .t-card.warn-card {
+      border-color: #F3D19B;
+      background: linear-gradient(180deg, #FFFBF3 0%, #FFFFFF 100%);
+    }
+    .t-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .t-time {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ocean-deep);
+      font-variant-numeric: tabular-nums;
+    }
+    .t-badges { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+    .t-title { font-size: 0.96rem; font-weight: 700; color: var(--navy); margin: 0 0 4px; }
+    .t-desc { font-size: 0.83rem; color: var(--navy-mid); margin: 0; line-height: 1.55; }
+    .t-cost {
+      margin-top: 7px;
+      font-size: 0.77rem;
+      color: var(--navy-muted);
+      font-weight: 600;
+    }
+
+    /* Location / Mapcode Box */
+    .loc-box {
+      margin-top: 11px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--ocean-pale);
+      border: 1px solid #D8EEF3;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .loc-addr {
+      font-size: 0.76rem;
+      color: var(--navy-mid);
+      word-break: keep-all;
+    }
+    .loc-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .mini-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid var(--sand-line);
+      background: #FFFFFF;
+      color: var(--navy);
+      transition: all 0.14s ease;
+    }
+    .mini-btn:hover { border-color: var(--ocean-deep); color: var(--ocean-deep); }
+    .mini-btn.map-btn {
+      background: var(--ocean-deep);
+      border-color: var(--ocean-deep);
+      color: #FFFFFF;
+    }
+    .mini-btn.map-btn:hover { background: #08586F; color: #FFFFFF; }
+    .mini-btn.copy-btn {
+      background: #FFFFFF;
+      border-color: #C7E4EB;
+      color: var(--ocean-deep);
+    }
+    .mini-btn.coral-btn {
+      background: var(--coral);
+      border-color: var(--coral);
+      color: #FFFFFF;
+    }
+    .mini-btn.coral-btn:hover { background: var(--coral-dark); color: #FFFFFF; }
+
+    /* Accordion */
+    .accordion {
+      margin-top: 14px;
+      border: 1px solid #CFE8EE;
+      border-radius: var(--radius-md);
+      background: var(--sand-card);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .acc-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px;
+      text-align: left;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ocean-deep);
+      background: var(--ocean-pale);
+    }
+    .acc-chevron { transition: transform 0.2s ease; flex-shrink: 0; }
+    .acc-trigger[aria-expanded="true"] .acc-chevron { transform: rotate(180deg); }
+    .acc-body { display: none; padding: 14px 16px; border-top: 1px solid #D8EEF3; }
+    .acc-body.open { display: block; }
+    .tour-mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+      margin-bottom: 12px;
+    }
+    .tour-mini-table th, .tour-mini-table td {
+      text-align: left;
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--sand-line);
+      vertical-align: top;
+    }
+    .tour-mini-table th {
+      color: var(--navy-muted);
+      font-weight: 700;
+      background: var(--sand-bg);
+    }
+    .faq-item {
+      padding: 9px 0;
+      border-bottom: 1px dashed var(--sand-line);
+    }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-q { font-size: 0.82rem; font-weight: 700; color: var(--navy); }
+    .faq-a { font-size: 0.79rem; color: var(--navy-mid); margin-top: 3px; }
+
+    /* Bookings */
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .b-card {
+      background: var(--sand-card);
+      border: 1px solid var(--sand-line);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .b-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .b-cat {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--ocean-deep);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 3px;
+    }
+    .b-title { font-size: 1rem; font-weight: 700; margin: 0; color: var(--navy); }
+    .b-meta { font-size: 0.82rem; color: var(--navy-mid); line-height: 1.5; }
+    .b-code-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      padding: 9px 11px;
+      border-radius: 11px;
+      background: var(--sand-bg);
+      border: 1px dashed #D6CFC1;
+    }
+    .b-code-label { font-size: 0.72rem; color: var(--navy-muted); font-weight: 600; }
+    .b-code-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: 0.03em;
+    }
+    .b-note {
+      font-size: 0.79rem;
+      color: var(--navy-mid);
+      background: var(--coral-soft);
+      border-left: 3px solid var(--coral);
+      padding: 8px 11px;
+      border-radius: 8px;
+      line-height: 1.5;
+    }
+    .b-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+    .security-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--ocean-mist);
+      border: 1px solid #C8E4EC;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 0.8rem;
+      color: var(--ocean-deep);
+      margin-bottom: 14px;
+    }
+    .emergency-card {
+      margin-top: 16px;
+      background: #FFF6F4;
+      border: 1px solid #F2C4BA;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-size: 0.82rem;
+      color: var(--navy-mid);
+    }
+    .emergency-card strong { color: var(--coral-dark); }
+
+    /* Checklist */
+    .progress-card {
+      background: var(--sand-card);
+      border: 1px solid var(--sand-line);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 14px;
+    }
+    .prog-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .prog-label { font-size: 0.88rem; font-weight: 700; color: var(--navy); }
+    .prog-stat { font-size: 0.9rem; font-weight: 700; color: var(--ocean-deep); }
+    .prog-track {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--sand-soft);
+      overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--ocean-deep), var(--ocean-bright), var(--coral));
+      transition: width 0.3s ease;
+    }
+    .checklist-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+    .search-input {
+      flex: 1 1 180px;
+      padding: 9px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--sand-line);
+      background: var(--sand-card);
+      font-size: 0.85rem;
+      font-family: inherit;
+      color: var(--navy);
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--ocean-bright); }
+    .add-item-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .add-select {
+      padding: 9px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--sand-line);
+      background: var(--sand-card);
+      font-size: 0.82rem;
+      font-family: inherit;
+      color: var(--navy);
+    }
+    .check-group {
+      background: var(--sand-card);
+      border: 1px solid var(--sand-line);
+      border-radius: var(--radius-md);
+      margin-bottom: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .check-group-head {
+      padding: 11px 16px;
+      background: var(--sand-bg);
+      border-bottom: 1px solid var(--sand-line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 12px 16px;
+      border-bottom: 1px solid #F2EEE6;
+      transition: background 0.14s ease;
+    }
+    .check-row:last-child { border-bottom: none; }
+    .check-row.done { background: #FBFBF9; }
+    .check-box {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 2px solid #BCCBD3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      background: #FFFFFF;
+      color: #FFFFFF;
+      transition: all 0.16s ease;
+    }
+    .check-row.done .check-box {
+      background: var(--ocean-deep);
+      border-color: var(--ocean-deep);
+    }
+    .check-content { flex: 1; min-width: 0; }
+    .check-title {
+      font-size: 0.89rem;
+      font-weight: 600;
+      color: var(--navy);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .check-row.done .check-title {
+      text-decoration: line-through;
+      color: var(--navy-muted);
+    }
+    .check-note { font-size: 0.77rem; color: var(--navy-muted); margin-top: 3px; line-height: 1.45; }
+    .check-del {
+      color: var(--navy-muted);
+      padding: 4px 6px;
+      font-size: 0.75rem;
+      border-radius: 6px;
+    }
+    .check-del:hover { color: var(--coral-dark); background: var(--coral-soft); }
+    .reset-link {
+      font-size: 0.76rem;
+      color: var(--navy-muted);
+      text-decoration: underline;
+      padding: 6px 4px;
+    }
+
+    /* Mobile Bottom Tab Bar */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--sand-line);
+      padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      box-shadow: 0 -6px 24px rgba(16, 42, 58, 0.06);
+    }
+    .mob-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 4px;
+      border-radius: 12px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--navy-muted);
+      transition: all 0.16s ease;
+    }
+    .mob-tab.active {
+      color: var(--ocean-deep);
+      background: var(--ocean-mist);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(82px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(16px);
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: 0 10px 26px rgba(16, 42, 58, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 100;
+      white-space: nowrap;
+      max-width: calc(100vw - 32px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Footer */
+    .mag-footer {
+      text-align: center;
+      padding: 20px 12px 6px;
+      font-size: 0.75rem;
+      color: var(--navy-muted);
+    }
+    .mag-footer .serif { font-family: var(--serif); letter-spacing: 0.1em; color: var(--ocean-deep); font-weight: 600; }
+
+    /* Responsive Desktop */
+    @media (min-width: 768px) {
+      .desktop-tabs { display: inline-flex; }
+      .bottom-nav { display: none; }
+      .container { padding: 26px 20px 48px; }
+      .hero { padding: 48px 44px 72px; }
+      .quick-grid { grid-template-columns: repeat(3, 1fr); }
+      .status-grid { grid-template-columns: repeat(4, 1fr); }
+      .day-overview-grid { grid-template-columns: repeat(2, 1fr); }
+      .budget-strip { grid-template-columns: repeat(4, 1fr); }
+      .booking-grid { grid-template-columns: repeat(2, 1fr); }
+      .toast { bottom: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Desktop / Global Header -->
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <div class="brand">
+        <span class="brand-en">OKINAWA</span>
+        <span class="brand-ko">2027.01.31 – 02.03</span>
+      </div>
+      <nav class="desktop-tabs" aria-label="주요 메뉴">
+        <button class="desk-tab active" data-tab="home">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+          홈
+        </button>
+        <button class="desk-tab" data-tab="timeline">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          일정
+        </button>
+        <button class="desk-tab" data-tab="bookings">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          예약·메일
+        </button>
+        <button class="desk-tab" data-tab="checklist">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          체크리스트
+        </button>
+      </nav>
+      <div class="offline-pill" title="핵심 예약번호·맵코드·일정 내장">
+        <span class="offline-dot"></span>
+        오프라인 내장
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== TAB 1: HOME ==================== -->
+    <section id="tab-home" class="tab-panel active">
+      <div class="hero">
+        <!-- Custom Resort Magazine SVG Illustration -->
+        <svg class="hero-svg-bg" viewBox="0 0 1000 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <defs>
+            <radialGradient id="sunGlow" cx="82%" cy="22%" r="28%">
+              <stop offset="0%" stop-color="#FFE7C7" stop-opacity="0.48" />
+              <stop offset="55%" stop-color="#E87158" stop-opacity="0.14" />
+              <stop offset="100%" stop-color="#1BA6C4" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="waveFront" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FAF8F4" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="#FAF8F4" stop-opacity="0.98" />
+            </linearGradient>
+          </defs>
+          <rect width="1000" height="360" fill="url(#sunGlow)" />
+          <!-- Sun disc -->
+          <circle cx="820" cy="78" r="36" fill="#FFE6D5" fill-opacity="0.28" />
+          <circle cx="820" cy="78" r="22" fill="#FFE6D5" fill-opacity="0.42" />
+          <!-- Flight dashed arc & airplane -->
+          <path d="M510 112 Q650 38 788 86" fill="none" stroke="rgba(255,255,255,0.34)" stroke-width="1.6" stroke-dasharray="5 6" />
+          <g transform="translate(650,62) rotate(-14)">
+            <path d="M-12 2 L14 -3 L2 -1 L-4 -9 L-7 -8 L-3 0 L-10 1 L-13 -3 L-15 -2 Z" fill="rgba(255,255,255,0.78)" />
+          </g>
+          <!-- Island silhouettes -->
+          <path d="M620 295 Q690 248 765 268 Q830 236 920 264 Q970 258 1000 280 L1000 360 L620 360 Z" fill="rgba(7,83,106,0.28)" />
+          <!-- Palm fronds -->
+          <g transform="translate(886,258)" fill="none" stroke="rgba(255,255,255,0.38)" stroke-linecap="round">
+            <path d="M0 0 Q12 -46 38 -82" stroke-width="4" />
+            <path d="M38 -82 Q12 -96 -14 -82" stroke-width="2.5" />
+            <path d="M38 -82 Q24 -112 -2 -108" stroke-width="2.2" />
+            <path d="M38 -82 Q60 -106 86 -90" stroke-width="2.5" />
+            <path d="M38 -82 Q68 -80 86 -54" stroke-width="2.2" />
+            <path d="M38 -82 Q24 -64 12 -44" stroke-width="2" />
+          </g>
+          <!-- Back wave -->
+          <path d="M0 292 C160 266, 320 320, 490 292 C660 264, 830 308, 1000 282 L1000 360 L0 360 Z" fill="rgba(255,255,255,0.14)" />
+          <!-- Front wave fading into sand white -->
+          <path d="M0 322 C190 298, 360 342, 560 318 C740 296, 870 326, 1000 310 L1000 360 L0 360 Z" fill="url(#waveFront)" />
+        </svg>
+
+        <div class="hero-content">
+          <div class="hero-top-row">
+            <span class="mag-kicker">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18"/><path d="M12 3a15 15 0 0 0 0 18"/></svg>
+              RESORT TRAVEL GUIDE · VOL. 2027
+            </span>
+            <div class="dday-badge" id="ddayBadge">
+              <span class="dot-coral"></span>
+              <span id="ddayText">D-Day 계산중</span>
+            </div>
+          </div>
+
+          <div>
+            <h1 class="hero-title-en">OKINAWA</h1>
+            <p class="hero-title-ko">오키나와 3박 4일 · 온나손 &amp; 케라마 블루</p>
+            <div class="hero-meta">
+              <span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                2027.01.31(일) – 02.03(수)
+              </span>
+              <span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14"/><path d="M3 13h18M7 9h2M15 9h2"/></svg>
+                호텔 몬토레 오키나와 (3박)
+              </span>
+              <span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17h14M6 12l2-5h8l2 5M4 12h16v5H4z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg>
+                전 일정 렌터카
+              </span>
+            </div>
+          </div>
+
+          <div class="hero-route-strip">
+            <span><strong>ICN T1</strong> 08:00 액션캠 수령 → 11:25 ZE0631</span>
+            <span>·</span>
+            <span><strong>OKA</strong> 2/1 케라마 다이빙</span>
+            <span>·</span>
+            <span><strong>ICN T1</strong> 2/3 21:00 반납</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Execution Buttons -->
+      <div class="section-head">
+        <div class="section-title-group">
+          <span class="section-en">Quick Links</span>
+          <h2 class="section-title">빠른 실행</h2>
+        </div>
+      </div>
+      <div class="quick-grid">
+        <a class="quick-btn primary" href="https://www.vjw.digital.go.jp/" target="_blank" rel="noopener noreferrer">
+          <span class="quick-left">
+            <span class="quick-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            <span>
+              <span class="quick-title">Visit Japan Web</span>
+              <span class="quick-desc">입국·세관 등록 (1/20 예정)</span>
+            </span>
+          </span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+        <a class="quick-btn" href="https://docs.google.com/spreadsheets/d/1-njpf7bUyjM8KuAfg6LtWGEsTO-0P7LFRiA7PN8CWlU/edit" target="_blank" rel="noopener noreferrer">
+          <span class="quick-left">
+            <span class="quick-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 9v12"/></svg>
+            </span>
+            <span>
+              <span class="quick-title">여행 계획 원본 시트</span>
+              <span class="quick-desc">Google Sheets 전체 일정표</span>
+            </span>
+          </span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+        <a class="quick-btn" href="https://services.digital.go.jp/ko/visit-japan-web" target="_blank" rel="noopener noreferrer">
+          <span class="quick-left">
+            <span class="quick-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+            </span>
+            <span>
+              <span class="quick-title">한국어 안내</span>
+              <span class="quick-desc">Visit Japan Web 공식 가이드</span>
+            </span>
+          </span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+      </div>
+
+      <!-- Reservation Status Summary -->
+      <div class="section-head">
+        <div class="section-title-group">
+          <span class="section-en">Status Board</span>
+          <h2 class="section-title">핵심 예약 &amp; 준비 현황</h2>
+        </div>
+        <span class="section-sub">6 완료 · 2 예정</span>
+      </div>
+      <div class="status-grid" id="statusGrid"></div>
+
+      <!-- 4-Day Overview -->
+      <div class="section-head">
+        <div class="section-title-group">
+          <span class="section-en">Itinerary</span>
+          <h2 class="section-title">3박 4일 한눈에 보기</h2>
+        </div>
+        <span class="section-sub">카드를 누르면 상세 일정으로 이동</span>
+      </div>
+      <div class="day-overview-grid" id="dayOverviewGrid"></div>
+
+      <!-- Key Local Estimate KPI Strip (from sheet) -->
+      <div class="budget-strip">
+        <div class="kpi-mini">
+          <div class="kpi-mini-label">항공편</div>
+          <div class="kpi-mini-val">ZE0631 · 7C1802</div>
+          <div class="kpi-mini-sub">ICN T1 ↔ OKA (15kg 포함)</div>
+        </div>
+        <div class="kpi-mini">
+          <div class="kpi-mini-label">숙소 (3박 · 조식포함)</div>
+          <div class="kpi-mini-val">호텔 몬토레</div>
+          <div class="kpi-mini-sub">맵코드 206 096 898*13</div>
+        </div>
+        <div class="kpi-mini">
+          <div class="kpi-mini-label">현지 예상 경비 (2인)</div>
+          <div class="kpi-mini-val">¥47,860</div>
+          <div class="kpi-mini-sub">약 ₩445,596 (환율 860원 기준)</div>
+        </div>
+        <div class="kpi-mini">
+          <div class="kpi-mini-label">2/1 케라마 현장 승선료</div>
+          <div class="kpi-mini-val">¥4,000 (현금)</div>
+          <div class="kpi-mini-sub">1인 ¥2,000 · 카드 불가</div>
+        </div>
+      </div>
+
+      <!-- Seasonal Tip Callout -->
+      <div class="magazine-callout">
+        <div class="callout-head">
+          <div>
+            <span class="pill pill-ocean">1월 말 ~ 2월 초 오키나와 시즌 노트</span>
+            <h3 class="callout-title">겨울 바다의 하이라이트, 혹등고래 워칭 &amp; 방풍 레이어드</h3>
+            <p class="callout-body">
+              낮 기온은 포근하지만(18~20℃) 해풍이 강해 체감온도가 쌀쌀합니다. 방풍 겉옷을 꼭 챙기세요.
+              케라마 제도 평균 수온은 21~22℃로 5mm 웻슈트가 제공되며, 1~3월 한정으로 혹등고래 워칭이 무료 진행됩니다.
+            </p>
+          </div>
+          <button class="mini-btn coral-btn" type="button" onclick="openTab('timeline', 2)">Day 2 다이빙 보기 →</button>
+        </div>
+        <div class="callout-tags">
+          <span class="pill pill-neutral">5mm 슈트 제공</span>
+          <span class="pill pill-neutral">다이빙 후 12h 비행 불가</span>
+          <span class="pill pill-coral">2/1·2/2 숙박세 2% 현장징수 예정</span>
+          <span class="pill pill-warn">2/2(화) 카진호 정기휴무 주의</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: TIMELINE ==================== -->
+    <section id="tab-timeline" class="tab-panel">
+      <div class="section-head" style="margin-top: 6px;">
+        <div class="section-title-group">
+          <span class="section-en">Timeline</span>
+          <h2 class="section-title">Day 1 – Day 4 상세 일정</h2>
+        </div>
+        <span class="section-sub">맵코드 · 전화번호 원클릭 복사</span>
+      </div>
+
+      <div class="chip-bar" id="dayFilterBar">
+        <button class="chip active" data-day="all">전체 보기</button>
+        <button class="chip" data-day="1">Day 1 · 1/31(일)</button>
+        <button class="chip" data-day="2">Day 2 · 2/1(월)</button>
+        <button class="chip" data-day="3">Day 3 · 2/2(화)</button>
+        <button class="chip" data-day="4">Day 4 · 2/3(수)</button>
+      </div>
+
+      <div id="timelineContainer"></div>
+    </section>
+
+    <!-- ==================== TAB 3: BOOKINGS ==================== -->
+    <section id="tab-bookings" class="tab-panel">
+      <div class="section-head" style="margin-top: 6px;">
+        <div class="section-title-group">
+          <span class="section-en">Vouchers &amp; Mail</span>
+          <h2 class="section-title">예약 · 메일 바로가기</h2>
+        </div>
+      </div>
+
+      <div class="security-banner">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0; margin-top:2px;"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <div>
+          <strong>안전 설계 안내:</strong> 링크 공개 시에도 개인정보가 노출되지 않도록 개인 전화번호·주민번호·계좌·카드번호·비공개 토큰 URL은 제외했습니다. <strong>Gmail 메일 바로가기</strong> 버튼은 로그인된 본인 계정에서만 열립니다.
+        </div>
+      </div>
+
+      <div class="booking-grid" id="bookingGrid"></div>
+
+      <div class="emergency-card">
+        <strong>일본 렌터카 사고/긴급 상황 안내</strong><br />
+        인명 피해 발생 시 <strong>구급차 119</strong> → 이어서 <strong>경찰 110</strong>에 반드시 연락하세요. 일본은 경찰의 사고 확인이 없으면 보험 처리가 되지 않습니다.
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: CHECKLIST ==================== -->
+    <section id="tab-checklist" class="tab-panel">
+      <div class="section-head" style="margin-top: 6px;">
+        <div class="section-title-group">
+          <span class="section-en">Packing &amp; Prep</span>
+          <h2 class="section-title">준비물 · 체크리스트</h2>
+        </div>
+        <button class="reset-link" type="button" id="resetChecklistBtn">기본값 초기화</button>
+      </div>
+
+      <div class="progress-card">
+        <div class="prog-top">
+          <span class="prog-label">전체 준비 진행률 (브라우저 자동 저장)</span>
+          <span class="prog-stat" id="progressStat">0 / 0 (0%)</span>
+        </div>
+        <div class="prog-track">
+          <div class="prog-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="chip-bar" id="checkFilterBar">
+        <button class="chip active" data-cat="all">전체</button>
+        <button class="chip" data-cat="todo">남은 항목</button>
+        <button class="chip" data-cat="done">완료</button>
+        <button class="chip" data-cat="사전 예약">사전 예약</button>
+        <button class="chip" data-cat="필수 서류">필수 서류</button>
+        <button class="chip" data-cat="다이빙·액션캠">다이빙·액션캠</button>
+        <button class="chip" data-cat="전자·의류·위생">전자·의류·위생</button>
+      </div>
+
+      <div class="checklist-toolbar">
+        <input type="text" class="search-input" id="checkSearch" placeholder="준비물 검색 (예: 면허증, 돼지코, 멀미약)" />
+      </div>
+
+      <form class="add-item-row" id="addCheckForm">
+        <select class="add-select" id="addCheckCat" aria-label="카테고리 선택">
+          <option value="사전 예약">사전 예약</option>
+          <option value="필수 서류">필수 서류</option>
+          <option value="다이빙·액션캠">다이빙·액션캠</option>
+          <option value="전자·의류·위생" selected>전자·의류·위생</option>
+        </select>
+        <input type="text" class="search-input" id="addCheckInput" placeholder="직접 준비물 추가..." />
+        <button type="submit" class="mini-btn map-btn" style="padding: 9px 14px; border-radius: 12px;">+ 추가</button>
+      </form>
+
+      <div id="checklistContainer"></div>
+    </section>
+
+    <footer class="mag-footer">
+      <div class="serif">OKINAWA 2027 · RESORT MAGAZINE GUIDE</div>
+      <div>모든 핵심 예약번호 · 일정 · 검증된 맵코드는 오프라인 열람을 위해 페이지 내에 저장되어 있습니다.</div>
+    </footer>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="하단 메뉴">
+    <button class="mob-tab active" data-tab="home">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+      홈
+    </button>
+    <button class="mob-tab" data-tab="timeline">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      일정
+    </button>
+    <button class="mob-tab" data-tab="bookings">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+      예약·메일
+    </button>
+    <button class="mob-tab" data-tab="checklist">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      체크리스트
+    </button>
+  </nav>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // ==================== EMBEDDED OFFLINE DATA ====================
+    const STATUS_BADGES = [
+      { name: "항공", status: "완료", type: "ok", detail: "ZE0631 · 7C1802" },
+      { name: "숙소", status: "완료", type: "ok", detail: "몬토레 오키나와 3박" },
+      { name: "렌터카", status: "완료", type: "ok", detail: "오박사투어 · 우리 렌터카" },
+      { name: "다이빙", status: "완료", type: "ok", detail: "2/1 케라마 제도 2인" },
+      { name: "액션캠", status: "완료", type: "ok", detail: "오즈모 액션 6 (T1)" },
+      { name: "국제운전면허증", status: "완료", type: "ok", detail: "발급 완료 (3종 지참)" },
+      { name: "Visit Japan Web", status: "1/20 예정", type: "warn", detail: "입국·세관 사전등록" },
+      { name: "해외여행자보험", status: "1/20 예정", type: "warn", detail: "다이빙 보상 약관 확인" }
+    ];
+
+    const DAY_OVERVIEWS = [
+      {
+        day: 1, date: "01.31 (일)", region: "인천 T1 → 나하 → 온나손",
+        title: "액션캠 수령 & 리조트 체크인",
+        desc: "08:00 T1 고프로렌탈 수령 후 이스타 ZE0631 출발. 나하 렌터카 픽업, 호텔 몬토레 체크인 & 블루 리프.",
+        cost: "현지 예상 ¥7,000 (리무진 ₩34,000 별도)", accent: false
+      },
+      {
+        day: 2, date: "02.01 (월)", region: "온나손 ↔ 나하 엔강항구",
+        title: "케라마 제도 1일 마린투어",
+        desc: "체험다이빙 1회 + 무제한 스노클링 + 무인도 상륙(혹등고래 워칭). 복귀 후 아구돼지 저녁 & 마트 간식.",
+        cost: "현지 예상 ¥13,800 (승선료 ¥4,000 포함)", accent: true
+      },
+      {
+        day: 3, date: "02.02 (화)", region: "온나손 → 북부 → 중부 → 온나손",
+        title: "츄라우미 수족관 & 아메리칸 빌리지",
+        desc: "쿄다 휴게소, 카진호(화·수 휴무 확인!), 15:00 고래상어 피딩쇼, 선셋 & 야경 쇼핑 후 조기 복귀.",
+        cost: "현지 예상 ¥17,960", accent: false
+      },
+      {
+        day: 4, date: "02.03 (수)", region: "온나손 → 슈리성 → 우라소에 → OKA",
+        title: "슈리성 · 파르코시티 & 귀국",
+        desc: "체크아웃 후 슈리성·파르코시티, 15:00 렌터카 반납. 제주 7C1802 탑승 후 21:00 T1 액션캠 반납.",
+        cost: "현지 예상 ¥9,100 (주유비 회계 별도)", accent: false
+      }
+    ];
+
+    // Verified Mapcodes & Business Phone Numbers (Web-verified only)
+    const PLACES = {
+      monterey: {
+        label: "호텔 몬토레 오키나와 스파 앤 리조트",
+        addr: "沖縄県国頭郡恩納村字冨着1550-1 (1550-1 Fuchaku, Onna-son)",
+        mapcode: "206 096 898*13",
+        phone: "098-993-7111",
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=Hotel+Monterey+Okinawa+Spa+%26+Resort+1550-1+Fuchaku+Onna"
+      },
+      port: {
+        label: "나하 엔강항구 (那覇市沿岸漁業協同組合)",
+        addr: "沖縄県那覇市港町3-1-17 (亀そば 옆 항구 입구)",
+        mapcode: "33 246 714*76",
+        phone: "098-861-2707",
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=沖縄県那覇市港町3-1-17+那覇市沿岸漁業協同組合"
+      },
+      kyoda: {
+        label: "쿄다 휴게소 (道の駅 許田)",
+        addr: "沖縄県名護市許田17-1",
+        mapcode: "206 476 679*42",
+        phone: "0980-54-0880",
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=道の駅+許田+沖縄県名護市許田17-1"
+      },
+      kajinhou: {
+        label: "피자 킷사 카진호 (ピザ喫茶 花人逢)",
+        addr: "沖縄県国頭郡本部町字山里1153-2",
+        mapcode: "206 888 699",
+        phone: "0980-47-5537",
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=ピザ喫茶+花人逢+沖縄県国頭郡本部町山里1153-2"
+      },
+      churaumi: {
+        label: "오키나와 츄라우미 수족관 (沖縄美ら海水族館)",
+        addr: "沖縄県国頭郡本部町石川424",
+        mapcode: "553 075 768*38",
+        phone: "0980-48-3748",
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=沖縄美ら海水族館+424+Ishikawa+Motobu"
+      },
+      american: {
+        label: "미하마 아메리칸 빌리지 (美浜アメリカンビレッジ)",
+        addr: "沖縄県中頭郡北谷町美浜",
+        mapcode: "33 526 452*52",
+        phone: null, // 미확인 → 추후 확인 표기
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=Mihama+American+Village+Chatan+Okinawa"
+      },
+      shurijo: {
+        label: "슈리성 공원 (首里城公園)",
+        addr: "沖縄県那覇市首里金城町1-2",
+        mapcode: "33 161 497*55",
+        phone: "098-886-2020",
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=首里城公園+沖縄県那覇市首里金城町1-2"
+      },
+      parco: {
+        label: "산에이 파르코시티 우라소에 (PARCO CITY)",
+        addr: "沖縄県浦添市西洲3-1-1",
+        mapcode: "33 339 032*00",
+        phone: "098-871-1120",
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=サンエー浦添西海岸+PARCO+CITY+西洲3-1-1"
+      },
+      nahaAirport: {
+        label: "나하공항 (那覇空港)",
+        addr: "沖縄県那覇市鏡水150 (렌터카 픽업: 국내선 3층 6번 출구)",
+        mapcode: "33 123 279*60",
+        phone: "098-840-1151",
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=那覇空港+沖縄県那覇市鏡水150"
+      },
+      icnT1: {
+        label: "인천국제공항 제1여객터미널 (ICN T1)",
+        addr: "인천광역시 중구 공항로 272 (고프로렌탈 T1 수령·반납)",
+        mapcode: null,
+        phone: null,
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=인천국제공항+제1여객터미널"
+      }
+    };
+
+    const TIMELINE_DAYS = [
+      {
+        day: 1, dateLabel: "1/31 (일)", title: "Day 1 · 출발 & 온나손 리조트 체크인",
+        sub: "역삼 → 인천 T1(액션캠 수령) → 나하 → 온나손", costLabel: "현지 ¥7,000 / ₩60,200", coral: false,
+        items: [
+          {
+            time: "07:10 ~ 08:30", cat: "이동", status: "준비",
+            title: "공항리무진 탑승 (역삼역 → 인천공항 T1)",
+            desc: "역삼역 4번 출구 6020번 리무진 탑승(07:10 출발), T1 하차 (약 80분 소요, 1인 17,000원 / 2인 총 34,000원).",
+            cost: "₩34,000 (2인)"
+          },
+          {
+            time: "08:00", cat: "액션캠", status: "예약완료", highlight: "action",
+            title: "인천공항 T1 고프로렌탈 수령 (최신 확정 동선)",
+            desc: "오즈모 액션 6 풀패키지 수령 (예약번호 2026123057297471). 무료 128G 업그레이드 · 무료 일본 eSIM(매일 1GB) · 손목 마운트 포함. 수령 당일 하우징 오링 점검 및 신분증 지참!",
+            place: PLACES.icnT1
+          },
+          {
+            time: "08:30 ~ 11:25", cat: "이동", status: "예약완료",
+            title: "인천공항(T1) 출국 수속 및 이스타항공 ZE0631 출발",
+            desc: "이스타항공 ZE0631 (11:25 ICN → 14:00 OKA, 2시간 35분) · 무료 위탁수하물 15kg, 일반석 · 예약번호 C4BPMS (NOL A4285434). 리튬 배터리는 반드시 기내 휴대!",
+            place: PLACES.icnT1
+          },
+          {
+            time: "14:00 ~ 15:30", cat: "이동", status: "예약완료",
+            title: "나하공항 도착 & 렌터카 수령 (15:00 픽업)",
+            desc: "입국 수속 후 국내선 3층 6번 출구 픽업 장소 이동 → 무료 셔틀로 나하 토미쿠스쿠시 지점(우리 렌터카) 이동 및 차량 인수. 예약번호 SMB261102473060 · 여권/한국 면허증/국제운전면허증 3종 필수.",
+            place: PLACES.nahaAirport
+          },
+          {
+            time: "15:30 ~ 16:00", cat: "숙소", status: "예약완료",
+            title: "호텔 몬토레 오키나와 체크인",
+            desc: "온나손 이동(약 1시간), 15:00 이후 체크인 및 객실 입실. 주차비 ¥500/박 현장 결제(3박 ¥1,500). 2/1·2/2 숙박세 2% 현장 징수 예정.",
+            place: PLACES.monterey
+          },
+          {
+            time: "16:00 ~ 17:30", cat: "액티비티", status: "준비",
+            title: "호텔 수영장(블루 리프) 수영",
+            desc: "호텔 실내 온수풀 및 천연 온천 스파 이용, 여행 첫날 피로 회복. (※ 실내 온수풀 '블루 리프'는 유료 시설 — 이용 시 현장 요금 별도 확인)"
+          },
+          {
+            time: "17:30 ~ 19:00", cat: "식사", status: "준비",
+            title: "온나손 로컬 맛집 저녁 식사",
+            desc: "호텔 인근(도보 이동) 저녁 식사 및 휴식 (2인 총 7,000엔 / 1인 약 3,500엔).",
+            cost: "¥7,000 (₩60,200)"
+          }
+        ]
+      },
+      {
+        day: 2, dateLabel: "2/1 (월)", title: "Day 2 · 케라마 블루 1일 마린투어",
+        sub: "온나손 → 나하 엔강항구(09:20 집합) → 온나손", costLabel: "현지 ¥13,800 / ₩118,680", coral: true,
+        items: [
+          {
+            time: "07:00 ~ 07:45", cat: "식사", status: "예약완료",
+            title: "호텔 몬토레 조식",
+            desc: "호텔 뷔페 조식(양식/일식 뷔페) 빠른 아침 식사."
+          },
+          {
+            time: "07:45 ~ 08:15", cat: "숙소", status: "준비",
+            title: "외출 및 마린투어 준비",
+            desc: "물놀이 복장 착용, 수건·방수팩·멀미약·선크림·엔화 현금 승선료 챙기기. ※ 입수 전 오즈모 액션 6 빈 방수하우징 휴지 누수 테스트 필수!"
+          },
+          {
+            time: "08:15 ~ 09:20", cat: "이동", status: "준비",
+            title: "나하 엔강항구 이동 (온나손 → 나하)",
+            desc: "호텔에서 나하 엔강항구로 렌터카 이동 (약 1시간 소요, 09:20 집합 시간 엄수).",
+            place: PLACES.port
+          },
+          {
+            time: "09:20 ~ 15:30", cat: "액티비티", status: "예약완료", highlight: "action",
+            title: "케라마 제도 1일 마린투어 (성인 2인)",
+            desc: "체험다이빙 1회 + 무제한 스노클링 + 무인도 상륙(1~3월 혹등고래 워칭 무료) 및 선상 타코라이스 중식. 예약확정: BBEEB5F. 현장 승선료 1인 ¥2,000 (2인 ¥4,000 현금 필수, 카드 불가).",
+            cost: "¥4,000 (₩34,400 · 현장 현금)",
+            place: PLACES.port,
+            showKeramaAccordion: true
+          },
+          {
+            time: "15:30 ~ 17:00", cat: "이동", status: "준비",
+            title: "호텔 몬토레 복귀 이동 (나하 → 온나손)",
+            desc: "투어 종료 후 엔강항구에서 온나손 호텔로 렌터카 복귀 이동 (약 1시간~1시간 30분 소요).",
+            place: PLACES.monterey
+          },
+          {
+            time: "17:00 ~ 18:30", cat: "숙소", status: "준비",
+            title: "호텔 몬토레 휴식 & 선셋 산책",
+            desc: "객실 샤워 및 타이거 비치 산책로 일몰 감상·휴식."
+          },
+          {
+            time: "18:30 ~ 20:30", cat: "식사", status: "준비",
+            title: "온나손 로컬 저녁 식사 (아구포크)",
+            desc: "오키나와 특산 아구돼지 샤브샤브 또는 오리온 생맥주 곁들인 로컬 저녁 식사 (2인 총 8,000엔 / 1인 약 4,000엔).",
+            cost: "¥8,000 (₩68,800)"
+          },
+          {
+            time: "20:30 ~ 21:30", cat: "쇼핑", status: "준비",
+            title: "온나손 로컬 마트 & 편의점 간식",
+            desc: "오리온 캔맥주, 블루씰 아이스크림 및 야식 구매 후 휴식.",
+            cost: "¥1,800 (₩15,480)"
+          }
+        ]
+      },
+      {
+        day: 3, dateLabel: "2/2 (화)", title: "Day 3 · 북부 츄라우미 & 아메리칸 빌리지",
+        sub: "온나손 → 쿄다 → 모토부 → 차탄 → 온나손", costLabel: "현지 ¥17,960 / ₩154,456", coral: false,
+        items: [
+          {
+            time: "09:00 ~ 10:00", cat: "식사", status: "예약완료",
+            title: "호텔 몬토레 늦은 조식",
+            desc: "호텔 뷔페 식사 및 여유로운 아침."
+          },
+          {
+            time: "10:00 ~ 11:00", cat: "숙소", status: "준비",
+            title: "외출 준비 및 리조트 산책",
+            desc: "북부 투어 외출 준비, 타이거 비치 산책 및 느긋한 출발."
+          },
+          {
+            time: "11:00 ~ 12:30", cat: "이동", status: "준비",
+            title: "북부 여유 드라이브 (쿄다 휴게소)",
+            desc: "온나손 → 북부 해안 드라이브 및 휴게소 간식 (2인 총 1,200엔 간식비).",
+            cost: "¥1,200 (₩10,320)",
+            place: PLACES.kyoda
+          },
+          {
+            time: "12:30 ~ 14:00", cat: "식사", status: "휴무주의", warn: true,
+            title: "점심 식당 (기존 후보: 카진호 花人逢)",
+            desc: "주의! 카진호(花人逢)는 매주 화·수요일 정기휴무입니다. 2/2(화) 방문 시 대체 식당을 미리 선정하세요. 예상 비용 2인 총 4,000엔 (1인 약 2,000엔).",
+            cost: "¥4,000 (₩34,400)",
+            place: PLACES.kajinhou
+          },
+          {
+            time: "14:00 ~ 16:00", cat: "관광", status: "준비",
+            title: "오키나와 츄라우미 수족관 (15:00 고래상어 먹이주기 쇼)",
+            desc: "세계 최대급 쿠로시오 바다 메인 수조(고래상어), 15:00 피딩 쇼 관람 후 중부 이동 (정가 2인 총 ¥4,360 / 1인 ¥2,180 — 할인티켓 구매 시 절감 가능).",
+            cost: "¥4,360 (₩37,496)",
+            place: PLACES.churaumi
+          },
+          {
+            time: "16:00 ~ 17:30", cat: "이동", status: "준비",
+            title: "중부 이동 (모토부 → 아메리칸 빌리지)",
+            desc: "북부에서 차탄 아메리칸 빌리지로 석양 드라이브 이동 (약 1시간 20분~30분 소요)."
+          },
+          {
+            time: "17:30 ~ 18:45", cat: "식사", status: "준비",
+            title: "아메리칸 빌리지 저녁 식사 & 선셋 감상",
+            desc: "선셋비치 오션뷰와 함께 타코라이스, 수제버거 또는 스테이크 저녁 식사 (2인 총 6,000엔 / 1인 약 3,000엔).",
+            cost: "¥6,000 (₩51,600)",
+            place: PLACES.american
+          },
+          {
+            time: "18:45 ~ 20:00", cat: "관광", status: "준비",
+            title: "아메리칸 빌리지 야경 & 쇼핑",
+            desc: "화려한 야경 감상, 디포 아일랜드 골목 쇼핑 및 기념품 탐방.",
+            cost: "¥2,400 (₩20,640)"
+          },
+          {
+            time: "20:00 ~ 20:50", cat: "이동", status: "준비",
+            title: "호텔 몬토레 조기 복귀 이동",
+            desc: "아메리칸 빌리지 → 온나손 호텔 복귀 (약 50분 소요, 20:50 도착 후 온천 스파 및 휴식).",
+            place: PLACES.monterey
+          }
+        ]
+      },
+      {
+        day: 4, dateLabel: "2/3 (수)", title: "Day 4 · 슈리성 · 파르코시티 & 귀국",
+        sub: "온나손 → 나하/우라소에 → OKA → ICN T1(21:00 반납)", costLabel: "현지 ¥9,100 / ₩78,260", coral: false,
+        items: [
+          {
+            time: "08:00 ~ 09:00", cat: "식사", status: "예약완료",
+            title: "호텔 몬토레 조식",
+            desc: "호텔 뷔페 조식 및 여유로운 마지막 아침."
+          },
+          {
+            time: "09:00 ~ 10:00", cat: "숙소", status: "준비",
+            title: "객실 휴식 및 짐 정리 · 체크아웃",
+            desc: "짐 패킹, 타이거 비치 산책 및 10:00 체크아웃 후 남부 출발 준비."
+          },
+          {
+            time: "10:00 ~ 11:00", cat: "이동", status: "준비",
+            title: "슈리성 공원 이동 (온나손 → 나하)",
+            desc: "오키나와 자동차도 고속도로 경유 약 50분 소요."
+          },
+          {
+            time: "11:00 ~ 12:15", cat: "관광", status: "준비",
+            title: "슈리성 공원",
+            desc: "류큐 왕국의 역사와 유네스코 유적지 탐방 (정전 재개관 기준 입장료 2인 총 ¥2,000 / 1인 ¥1,000).",
+            cost: "¥2,000 (₩17,200)",
+            place: PLACES.shurijo
+          },
+          {
+            time: "12:15 ~ 12:45", cat: "이동", status: "준비",
+            title: "산에이 파르코시티 이동 (슈리성 → 우라소에)",
+            desc: "해안가 파르코시티 쇼핑몰 이동 (약 25~30분 소요)."
+          },
+          {
+            time: "12:45 ~ 13:45", cat: "식사", status: "준비",
+            title: "산에이 파르코시티 우라소에 점심 & 쇼핑",
+            desc: "오키나와 최대 해안가 쇼핑몰, 마지막 기념품 쇼핑 및 오션뷰 푸드코트 점심.",
+            cost: "¥4,700 (₩40,420)",
+            place: PLACES.parco
+          },
+          {
+            time: "13:45 ~ 14:15", cat: "이동", status: "준비",
+            title: "렌터카 영업소 이동 (우라소에 → 나하공항 인근)",
+            desc: "파르코시티에서 나하 토미쿠스쿠시 영업소로 이동 (약 30분 소요)."
+          },
+          {
+            time: "14:15 ~ 15:00", cat: "이동", status: "예약완료",
+            title: "렌터카 주유 및 반납 (15:00 반납)",
+            desc: "인근 주유소 만탱크 주유 후 차량 반납 및 공항 송영 셔틀 이동 (주유비 예상 ¥5,233은 회계 탭 별도 계상).",
+            place: PLACES.nahaAirport
+          },
+          {
+            time: "15:00 ~ 16:50", cat: "기타", status: "예약완료",
+            title: "나하공항(OKA) 출국 수속 및 제주항공 7C1802 출발",
+            desc: "제주항공 7C1802 (16:50 OKA → 19:15 ICN, 2시간 25분) · 무료 위탁수하물 15kg, 일반석 · 예약번호 C8QCQV (NOL A4285435). 면세점 쇼핑·간식.",
+            cost: "¥2,400 (₩20,640)"
+          },
+          {
+            time: "16:50 ~ 19:15", cat: "이동", status: "예약완료",
+            title: "인천국제공항(ICN T1) 도착 (제주항공 7C1802)",
+            desc: "19:15 인천 도착 후 입국 수속 및 수하물 수령."
+          },
+          {
+            time: "21:00", cat: "액션캠", status: "예약완료", highlight: "action",
+            title: "인천공항 T1 고프로렌탈 반납 (최신 확정 동선)",
+            desc: "오즈모 액션 6 풀패키지 구성품(본체·하우징·손목 마운트·배터리 등) 누락 확인 후 21:00 반납 완료!",
+            place: PLACES.icnT1
+          }
+        ]
+      }
+    ];
+
+    const KERAMA_TIMELINE = [
+      ["09:20~10:00", "집합 & 접수", "나하 엔강항구 집합, 승선료(현금) 현장 결제"],
+      ["10:00~10:30", "출항 & 이동", "전용선으로 케라마 제도 크루징 (25~30분)"],
+      ["10:30~11:00", "안전 교육", "한국어 강사 장비 착용 및 안전 브리핑"],
+      ["11:00~12:30", "오전 액티비티", "강사 1:2 밀착 체험다이빙(5~10m) & 무제한 스노클링"],
+      ["12:30~13:30", "점심 & 휴식", "선상 타코라이스 중식 & 생수 무료 제공"],
+      ["13:30~15:00", "오후 액티비티", "무인도 상륙 또는 1~3월 무료 혹등고래 워칭"],
+      ["15:00~15:30", "정리 & 샤워", "선내 민물 물샤워 (샴푸·비누 사용 금지)"],
+      ["15:30~", "입항 & 해산", "나하 엔강항구 도착, 보관 캐리어 수령 후 해산"]
+    ];
+
+    const KERAMA_FAQS = [
+      ["수영을 못해도 가능한가요?", "수영 실력과 무관하게 강사 1인이 최대 2인까지 밀착 인솔합니다."],
+      ["바다거북이를 볼 수 있나요?", "사계절 서식지로 조우 확률이 매우 높습니다."],
+      ["비 오면 취소되나요?", "우천 시 정상 진행되며, 파도·강풍 결항 시 100% 전액 환불됩니다."],
+      ["다이빙 후 비행기 탑승은?", "최소 12시간 이내 탑승 불가. 2/3 귀국 항공은 안심하고 이용 가능합니다."],
+      ["안경·렌즈 착용자는?", "소프트렌즈 가능(하드렌즈 금지), 시력별 도수 마스크 무료 제공."],
+      ["결제 수단 및 짐 보관?", "항구에서 카드 불가(엔화 현금 필수). 캐리어는 샵 차량 내 무료 보관."]
+    ];
+
+    const BOOKINGS = [
+      {
+        cat: "출국 항공", title: "이스타항공 ZE0631", badge: "예약완료", badgeType: "ok",
+        meta: "2027.01.31(일) 11:25 ICN T1 → 14:00 OKA · 무료 위탁 15kg",
+        codes: [{ label: "항공사 예약번호", val: "C4BPMS" }, { label: "NOL", val: "A4285434" }],
+        mailUrl: "https://mail.google.com/mail/?authuser=kbg993976@gmail.com#all/thread-f:1885331590071320154",
+        mailLabel: "Gmail 항공권 메일"
+      },
+      {
+        cat: "귀국 항공", title: "제주항공 7C1802", badge: "예약완료", badgeType: "ok",
+        meta: "2027.02.03(수) 16:50 OKA → 19:15 ICN T1 · 무료 위탁 15kg",
+        codes: [{ label: "항공사 예약번호", val: "C8QCQV" }, { label: "NOL", val: "A4285435" }],
+        mailUrl: "https://mail.google.com/mail/?authuser=kbg993976@gmail.com#all/thread-f:1885331563332567788",
+        mailLabel: "Gmail 항공권 메일"
+      },
+      {
+        cat: "숙소 (3박 · 조식 포함)", title: "호텔 몬토레 오키나와 스파 앤 리조트", badge: "예약완료", badgeType: "ok",
+        meta: "2027.01.31 ~ 02.03 · 1550-1 Fuchaku, Onna-son · 주차 ¥500/박",
+        codes: [
+          { label: "체크인 번호", val: "1779247642" },
+          { label: "NOL", val: "2609271627020078" },
+          { label: "맵코드", val: "206 096 898*13" }
+        ],
+        note: "2/1·2/2 숙박세 2% 현장 징수 예정 · 실내 온수풀 '블루 리프'는 유료 시설",
+        mailUrl: "https://mail.google.com/mail/?authuser=kbg993976@gmail.com#all/thread-f:1885331237292496523",
+        mailLabel: "Gmail 숙소 메일",
+        mapUrl: PLACES.monterey.mapUrl
+      },
+      {
+        cat: "렌터카 (경차 2~4인승)", title: "오박사투어 / 우리 렌터카", badge: "예약완료", badgeType: "ok",
+        meta: "2027.01.31 15:00 ~ 02.03 15:00 · 나하 토미쿠스쿠시 지점 (공항↔영업소 송영)",
+        codes: [{ label: "예약번호", val: "SMB261102473060" }],
+        note: "픽업 장소: 국내선 3층 6번 출구 (입국 심사 후 업체 카톡 연락) · 여권+한국 실물 면허증+국제운전면허증 3종 필수 (영문면허증 불가)",
+        mailUrl: "https://mail.google.com/mail/?authuser=kbg993976@gmail.com#all/thread-f:1885330929949008975",
+        mailLabel: "Gmail 확정 메일",
+        extraUrl: "https://pf.kakao.com/_xiurvxl",
+        extraLabel: "오박사투어 카톡 채널"
+      },
+      {
+        cat: "투어 (성인 2인)", title: "케라마 제도 체험다이빙 1일 마린투어", badge: "예약완료", badgeType: "ok",
+        meta: "2027.02.01(월) 09:20 나하 엔강항구 집합 (沖縄県那覇市港町3-1-17)",
+        codes: [{ label: "예약번호", val: "BBEEB5F" }, { label: "맵코드", val: "33 246 714*76" }],
+        note: "현장 승선료 1인 ¥2,000 (2인 ¥4,000 현금 필수, 카드 불가) · 타코라이스 점심 & 겨울 고래워칭 포함",
+        mailUrl: "https://mail.google.com/mail/?authuser=kbg993976@gmail.com#all/thread-f:1885331222874096063",
+        mailLabel: "Gmail 투어 메일",
+        mapUrl: PLACES.port.mapUrl
+      },
+      {
+        cat: "액션캠 대여", title: "고프로렌탈 · 오즈모 액션 6 풀패키지", badge: "예약완료", badgeType: "ok",
+        meta: "2027.01.31 08:00 수령 ~ 02.03 21:00 반납 · 인천공항 T1",
+        codes: [{ label: "주문번호", val: "2026123057297471" }],
+        note: "무료 일본 eSIM(매일 1GB) · 128G 업그레이드 · 손목 마운트 포함 · 수령 당일 하우징 오링 점검 · 2/1 입수 전 빈 하우징 휴지 누수 테스트 · 리튬 배터리 기내 휴대 필수",
+        mailUrl: "https://smartstore.naver.com/goprorental/products/12743394951",
+        mailLabel: "상품 페이지 열기"
+      },
+      {
+        cat: "숙박 환불 보호", title: "XCover 환불 보장", badge: "적용완료", badgeType: "ocean",
+        meta: "보장 기간: 2027.01.24 ~ 01.30 (숙소 취소·환불 보호용)",
+        codes: [],
+        note: "해외여행자보험(1/31~2/3, 다이빙 보상 포함)은 1/20 별도 가입 예정",
+        mailUrl: "https://mail.google.com/mail/?authuser=kbg993976@gmail.com#all/thread-f:1885331250292190315",
+        mailLabel: "Gmail XCover 메일"
+      }
+    ];
+
+    const DEFAULT_CHECKLIST = [
+      // 사전 예약 (완료 + 예정)
+      { id: "c_flight", cat: "사전 예약", title: "왕복 항공권 예약 완료 (ZE0631 · 7C1802)", note: "C4BPMS / C8QCQV", done: true },
+      { id: "c_hotel", cat: "사전 예약", title: "숙소 예약 완료 (호텔 몬토레 오키나와 3박)", note: "조식 포함 · 체크인 1779247642", done: true },
+      { id: "c_car", cat: "사전 예약", title: "렌터카 예약 완료 (오박사투어 / 우리 렌터카)", note: "SMB261102473060 (1/31 15:00 ~ 2/3 15:00)", done: true },
+      { id: "c_dive", cat: "사전 예약", title: "케라마 제도 체험다이빙 예약 완료 (2인)", note: "2/1 09:20 엔강항구 · BBEEB5F", done: true },
+      { id: "c_cam", cat: "사전 예약", title: "액션캠 대여 예약 완료 (오즈모 액션 6)", note: "2026123057297471 (1/31 08:00 ~ 2/3 21:00 T1)", done: true },
+      { id: "c_idp_issue", cat: "사전 예약", title: "국제운전면허증 발급 완료", note: "출발 당일 실물 지참 필수", done: true },
+      { id: "c_vjw", cat: "사전 예약", title: "Visit Japan Web 등록 (1/20 예정)", note: "입국심사·세관 신고 QR 캡처 저장", done: false, link: "https://www.vjw.digital.go.jp/", linkLabel: "바로가기" },
+      { id: "c_ins", cat: "사전 예약", title: "해외여행자보험 가입 (1/20 예정)", note: "2/1 케라마 체험다이빙 보상 약관 필수 확인", done: false },
+      { id: "c_esim", cat: "사전 예약", title: "동행분 eSIM / 로밍 통신 확인", note: "김병기: 도시락eSIM 구매 완료 / 고프로렌탈 무료 eSIM(1GB/일)", done: false },
+
+      // 필수 서류
+      { id: "d_3ids", cat: "필수 서류", title: "여권 · 한국 실물 운전면허증 · 국제운전면허증 3종 지참", note: "영문면허증은 일본 사용 불가! 3종 원본 기내 휴대", done: false },
+      { id: "d_money", cat: "필수 서류", title: "트래블카드 + 엔화 현금", note: "항구 승선료(2인 ¥4,000)·숙박세·주차비·로컬 식당 현금 대비", done: false },
+      { id: "d_voucher", cat: "필수 서류", title: "항공권·숙소·렌터카·투어 바우처 캡처본", note: "오프라인 대비 스마트폰 앨범 보관", done: false },
+
+      // 다이빙 · 액션캠
+      { id: "a_id", cat: "다이빙·액션캠", title: "액션캠 수령용 신분증", note: "1/31 08:00 인천공항 T1 고프로렌탈 수령 시 필요", done: false },
+      { id: "a_batt", cat: "다이빙·액션캠", title: "액션캠 리튬 배터리 & 보조배터리 기내 휴대", note: "위탁 수하물 금지 — 반드시 기내 가방에 보관", done: false },
+      { id: "a_leak", cat: "다이빙·액션캠", title: "수령 당일 하우징 오링 점검 & 빈 방수하우징 휴지 누수 테스트", note: "2/1 입수 전 호텔에서 휴지 넣고 5~10분 수몰 테스트", done: false },
+      { id: "a_swim", cat: "다이빙·액션캠", title: "수영복 · 래시가드 (이너용) & 아쿠아슈즈", note: "호텔 블루 리프 수영장 및 케라마 투어용", done: false },
+      { id: "a_med", cat: "다이빙·액션캠", title: "멀미약 · 선크림 · 스포츠 타월 · 방수팩", note: "크루징 출항 전 멀미약 사전 복용 권장", done: false },
+
+      // 전자 · 의류 · 위생 (시트 통합)
+      { id: "g_plug", cat: "전자·의류·위생", title: "110V 돼지코 변환 플러그 (2~3개)", note: "일본 콘센트용 어댑터 & 충전 케이블", done: false },
+      { id: "g_car", cat: "전자·의류·위생", title: "차량용 거치대 & 시가잭 충전기", note: "렌터카 내비/구글맵 동시 활용 시 유용", done: false },
+      { id: "g_wind", cat: "전자·의류·위생", title: "방풍 겉옷(바람막이/자켓) & 경량 패딩", note: "1월 말~2월 초 강한 해풍 대비", done: false },
+      { id: "g_clothes", cat: "전자·의류·위생", title: "춘추복 데일리룩(3~4벌) · 속옷/양말 · 편한 운동화", note: "낮 최고 18~20℃ 기준", done: false },
+      { id: "g_sun", cat: "전자·의류·위생", title: "선글라스 · 접이식 우산 · 원데이 렌즈/안경", note: "운전 시 눈부심 방지 & 다이빙용 소프트렌즈", done: false },
+      { id: "g_care", cat: "전자·의류·위생", title: "상비약(진통제·소화제·밴드) · 보습제 · 세면도구 · 지퍼백", note: "젖은 수영복 분리 보관용 지퍼백 3~4장", done: false },
+      { id: "g_sleep", cat: "전자·의류·위생", title: "이어플러그(귀마개) & 수면 안대", note: "기내 및 숙소 숙면용", done: false },
+      { id: "g_boiler", cat: "전자·의류·위생", title: "집 출발 전 보일러 외출 모드 전환 & 문단속", note: "동파 방지(1월 말 출발) & 전원/가스 확인", done: false }
+    ];
+
+    const STORAGE_KEY = "okinawa_2027_checklist_v1";
+    let checklistState = [];
+    let currentDayFilter = "all";
+    let currentCheckFilter = "all";
+    let currentCheckQuery = "";
+
+    // ==================== HELPERS ====================
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function copyText(text, label) {
+      const done = () => showToast(`${label || "복사 완료"}: ${text}`);
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try { document.execCommand("copy"); } catch (_) {}
+      document.body.removeChild(ta);
+      if (cb) cb();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // ==================== D-DAY CALCULATOR ====================
+    function updateDDay() {
+      const el = document.getElementById("ddayText");
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const start = new Date(2027, 0, 31); // 2027-01-31
+      const end = new Date(2027, 1, 3);    // 2027-02-03
+      const diffMs = start - today;
+      const diffDays = Math.round(diffMs / 86400000);
+
+      if (diffDays > 0) {
+        el.textContent = `D-${diffDays}`;
+      } else if (today >= start && today <= end) {
+        const dayNum = Math.round((today - start) / 86400000) + 1;
+        el.textContent = `DAY ${dayNum} · 여행 중`;
+      } else {
+        const passed = Math.round((today - end) / 86400000);
+        el.textContent = `여행 완료 (D+${passed})`;
+      }
+    }
+
+    // ==================== TAB SWITCHING ====================
+    function openTab(tabName, focusDay) {
+      document.querySelectorAll(".tab-panel").forEach(p => {
+        p.classList.toggle("active", p.id === `tab-${tabName}`);
+      });
+      document.querySelectorAll(".desk-tab, .mob-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+      if (tabName === "timeline" && focusDay) {
+        setDayFilter(String(focusDay));
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function setDayFilter(dayVal) {
+      currentDayFilter = dayVal;
+      document.querySelectorAll("#dayFilterBar .chip").forEach(c => {
+        c.classList.toggle("active", c.dataset.day === dayVal);
+      });
+      renderTimeline();
+    }
+
+    // ==================== RENDER HOME ====================
+    function renderHome() {
+      const sg = document.getElementById("statusGrid");
+      sg.innerHTML = STATUS_BADGES.map(b => `
+        <div class="status-card">
+          <div class="status-top">
+            <span class="status-name">${escapeHtml(b.name)}</span>
+            <span class="pill ${b.type === "ok" ? "pill-ok" : "pill-warn"}">${b.type === "ok" ? "✓ " : "○ "}${escapeHtml(b.status)}</span>
+          </div>
+          <div class="status-detail">${escapeHtml(b.detail)}</div>
+        </div>
+      `).join("");
+
+      const dg = document.getElementById("dayOverviewGrid");
+      dg.innerHTML = DAY_OVERVIEWS.map(d => `
+        <button type="button" class="day-overview-card ${d.accent ? "coral-accent" : ""}" data-jump-day="${d.day}">
+          <div class="day-ov-head">
+            <span class="day-ov-num">Day ${d.day}</span>
+            <span class="day-ov-date">${escapeHtml(d.date)} · ${escapeHtml(d.region)}</span>
+          </div>
+          <div class="day-ov-title">${escapeHtml(d.title)}</div>
+          <div class="day-ov-desc">${escapeHtml(d.desc)}</div>
+          <div class="day-ov-foot">
+            <span>${escapeHtml(d.cost)}</span>
+            <span>상세 보기 →</span>
+          </div>
+        </button>
+      `).join("");
+      dg.querySelectorAll("[data-jump-day]").forEach(btn => {
+        btn.addEventListener("click", () => openTab("timeline", Number(btn.dataset.jumpDay)));
+      });
+    }
+
+    // ==================== RENDER TIMELINE ====================
+    function renderPlaceBox(place) {
+      if (!place) return "";
+      const mapBtn = place.mapUrl
+        ? `<a class="mini-btn map-btn" href="${place.mapUrl}" target="_blank" rel="noopener noreferrer">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Google Maps
+          </a>`
+        : "";
+      const mapcodeBtn = place.mapcode
+        ? `<button type="button" class="mini-btn copy-btn" data-copy="${escapeHtml(place.mapcode)}" data-copy-label="맵코드 복사">
+            맵코드 ${escapeHtml(place.mapcode)}
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>`
+        : "";
+      const phoneBtn = place.phone
+        ? `<button type="button" class="mini-btn copy-btn" data-copy="${escapeHtml(place.phone)}" data-copy-label="전화번호 복사">
+            TEL ${escapeHtml(place.phone)}
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>`
+        : (place.mapcode ? `<span class="pill pill-neutral">전화번호: 추후 확인</span>` : "");
+
+      return `
+        <div class="loc-box">
+          <div class="loc-addr"><strong>${escapeHtml(place.label)}</strong> · ${escapeHtml(place.addr)}</div>
+          <div class="loc-actions">${mapBtn}${mapcodeBtn}${phoneBtn}</div>
+        </div>
+      `;
+    }
+
+    function renderKeramaAccordion() {
+      const rows = KERAMA_TIMELINE.map(r => `
+        <tr>
+          <td style="white-space:nowrap; font-weight:600; color:var(--ocean-deep);">${escapeHtml(r[0])}</td>
+          <td style="white-space:nowrap; font-weight:600;">${escapeHtml(r[1])}</td>
+          <td>${escapeHtml(r[2])}</td>
+        </tr>
+      `).join("");
+      const faqs = KERAMA_FAQS.map(f => `
+        <div class="faq-item">
+          <div class="faq-q">Q. ${escapeHtml(f[0])}</div>
+          <div class="faq-a">${escapeHtml(f[1])}</div>
+        </div>
+      `).join("");
+      return `
+        <div class="accordion">
+          <button type="button" class="acc-trigger" aria-expanded="false">
+            <span>케라마 제도 1일 마린투어 상세 타임라인 · FAQ 열기</span>
+            <svg class="acc-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="acc-body">
+            <table class="tour-mini-table">
+              <thead><tr><th>시간</th><th>단계</th><th>내용</th></tr></thead>
+              <tbody>${rows}</tbody>
+            </table>
+            <div style="font-size:0.82rem; font-weight:700; color:var(--ocean-deep); margin: 10px 0 6px;">핵심 FAQ</div>
+            ${faqs}
+          </div>
+        </div>
+      `;
+    }
+
+    function getStatusPillClass(status) {
+      if (status === "예약완료") return "pill-ok";
+      if (status === "휴무주의") return "pill-warn";
+      return "pill-neutral";
+    }
+
+    function renderTimeline() {
+      const container = document.getElementById("timelineContainer");
+      const days = currentDayFilter === "all"
+        ? TIMELINE_DAYS
+        : TIMELINE_DAYS.filter(d => String(d.day) === currentDayFilter);
+
+      container.innerHTML = days.map(d => `
+        <div class="day-section">
+          <div class="day-banner ${d.coral ? "coral" : ""}">
+            <div>
+              <h3 class="day-banner-title">${escapeHtml(d.title)}</h3>
+              <div class="day-banner-sub">${escapeHtml(d.dateLabel)} · ${escapeHtml(d.sub)}</div>
+            </div>
+            <div class="day-banner-cost">${escapeHtml(d.costLabel)}</div>
+          </div>
+          <div class="timeline-list">
+            ${d.items.map(item => `
+              <article class="t-card ${item.highlight === "action" ? "highlight-action" : ""} ${item.warn ? "warn-card" : ""}">
+                <div class="t-top">
+                  <span class="t-time">${escapeHtml(item.time)}</span>
+                  <div class="t-badges">
+                    <span class="pill ${item.cat === "액션캠" ? "pill-coral" : "pill-ocean"}">${escapeHtml(item.cat)}</span>
+                    <span class="pill ${getStatusPillClass(item.status)}">${escapeHtml(item.status)}</span>
+                  </div>
+                </div>
+                <h4 class="t-title">${escapeHtml(item.title)}</h4>
+                <p class="t-desc">${escapeHtml(item.desc)}</p>
+                ${item.cost ? `<div class="t-cost">예상 비용: ${escapeHtml(item.cost)}</div>` : ""}
+                ${renderPlaceBox(item.place)}
+                ${item.showKeramaAccordion ? renderKeramaAccordion() : ""}
+              </article>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      container.querySelectorAll("[data-copy]").forEach(btn => {
+        btn.addEventListener("click", () => copyText(btn.dataset.copy, btn.dataset.copyLabel));
+      });
+      container.querySelectorAll(".acc-trigger").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const open = btn.getAttribute("aria-expanded") === "true";
+          btn.setAttribute("aria-expanded", String(!open));
+          btn.nextElementSibling.classList.toggle("open", !open);
+        });
+      });
+    }
+
+    // ==================== RENDER BOOKINGS ====================
+    function renderBookings() {
+      const grid = document.getElementById("bookingGrid");
+      grid.innerHTML = BOOKINGS.map(b => `
+        <article class="b-card">
+          <div class="b-head">
+            <div>
+              <div class="b-cat">${escapeHtml(b.cat)}</div>
+              <h3 class="b-title">${escapeHtml(b.title)}</h3>
+            </div>
+            <span class="pill ${b.badgeType === "ocean" ? "pill-ocean" : "pill-ok"}">${escapeHtml(b.badge)}</span>
+          </div>
+          <div class="b-meta">${escapeHtml(b.meta)}</div>
+          ${b.codes.length ? `
+            <div class="b-code-row">
+              ${b.codes.map(c => `
+                <button type="button" class="mini-btn copy-btn" data-copy="${escapeHtml(c.val)}" data-copy-label="${escapeHtml(c.label)} 복사">
+                  <span class="b-code-label">${escapeHtml(c.label)}</span>
+                  <span class="b-code-val">${escapeHtml(c.val)}</span>
+                </button>
+              `).join("")}
+            </div>
+          ` : ""}
+          ${b.note ? `<div class="b-note">${escapeHtml(b.note)}</div>` : ""}
+          <div class="b-actions">
+            ${b.mailUrl ? `<a class="mini-btn map-btn" href="${b.mailUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(b.mailLabel)} ↗</a>` : ""}
+            ${b.mapUrl ? `<a class="mini-btn" href="${b.mapUrl}" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>` : ""}
+            ${b.extraUrl ? `<a class="mini-btn" href="${b.extraUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(b.extraLabel)} ↗</a>` : ""}
+          </div>
+        </article>
+      `).join("");
+
+      grid.querySelectorAll("[data-copy]").forEach(btn => {
+        btn.addEventListener("click", () => copyText(btn.dataset.copy, btn.dataset.copyLabel));
+      });
+    }
+
+    // ==================== CHECKLIST (localStorage) ====================
+    function loadChecklist() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length) return parsed;
+        }
+      } catch (_) {}
+      return DEFAULT_CHECKLIST.map(item => ({ ...item }));
+    }
+
+    function saveChecklist() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(checklistState));
+      } catch (_) {}
+    }
+
+    function renderChecklist() {
+      const total = checklistState.length;
+      const doneCount = checklistState.filter(i => i.done).length;
+      const pct = total ? Math.round((doneCount / total) * 100) : 0;
+
+      document.getElementById("progressStat").textContent = `${doneCount} / ${total} (${pct}%)`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+
+      const q = currentCheckQuery.trim().toLowerCase();
+      const filtered = checklistState.filter(item => {
+        if (currentCheckFilter === "todo" && item.done) return false;
+        if (currentCheckFilter === "done" && !item.done) return false;
+        if (!["all", "todo", "done"].includes(currentCheckFilter) && item.cat !== currentCheckFilter) return false;
+        if (q && !(item.title.toLowerCase().includes(q) || (item.note || "").toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      const container = document.getElementById("checklistContainer");
+      if (!filtered.length) {
+        container.innerHTML = `<div class="progress-card" style="text-align:center; color:var(--navy-muted); font-size:0.86rem;">조건에 맞는 항목이 없습니다.</div>`;
+        return;
+      }
+
+      const catOrder = ["사전 예약", "필수 서류", "다이빙·액션캠", "전자·의류·위생"];
+      const groups = {};
+      filtered.forEach(item => {
+        const key = item.cat || "기타";
+        if (!groups[key]) groups[key] = [];
+        groups[key].push(item);
+      });
+
+      const orderedKeys = [...catOrder.filter(k => groups[k]), ...Object.keys(groups).filter(k => !catOrder.includes(k))];
+      container.innerHTML = orderedKeys.map(cat => {
+        const items = groups[cat];
+        const catDone = items.filter(i => i.done).length;
+        return `
+          <div class="check-group">
+            <div class="check-group-head">
+              <span>${escapeHtml(cat)}</span>
+              <span class="pill pill-ocean">${catDone} / ${items.length}</span>
+            </div>
+            ${items.map(item => `
+              <div class="check-row ${item.done ? "done" : ""}">
+                <button type="button" class="check-box" data-toggle-id="${escapeHtml(item.id)}" aria-label="${escapeHtml(item.title)} 체크">
+                  ${item.done ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>` : ""}
+                </button>
+                <div class="check-content" data-toggle-id="${escapeHtml(item.id)}" style="cursor:pointer;">
+                  <div class="check-title">
+                    <span>${escapeHtml(item.title)}</span>
+                    ${item.link ? `<a href="${item.link}" target="_blank" rel="noopener noreferrer" class="pill pill-coral" onclick="event.stopPropagation();">${escapeHtml(item.linkLabel || "열기")} ↗</a>` : ""}
+                  </div>
+                  ${item.note ? `<div class="check-note">${escapeHtml(item.note)}</div>` : ""}
+                </div>
+                ${item.custom ? `<button type="button" class="check-del" data-del-id="${escapeHtml(item.id)}" aria-label="삭제">삭제</button>` : ""}
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }).join("");
+
+      container.querySelectorAll("[data-toggle-id]").forEach(el => {
+        el.addEventListener("click", () => {
+          const target = checklistState.find(i => i.id === el.dataset.toggleId);
+          if (!target) return;
+          target.done = !target.done;
+          saveChecklist();
+          renderChecklist();
+        });
+      });
+      container.querySelectorAll("[data-del-id]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          checklistState = checklistState.filter(i => i.id !== btn.dataset.delId);
+          saveChecklist();
+          renderChecklist();
+          showToast("항목을 삭제했습니다.");
+        });
+      });
+    }
+
+    // ==================== INIT ====================
+    document.addEventListener("DOMContentLoaded", () => {
+      updateDDay();
+      renderHome();
+      renderTimeline();
+      renderBookings();
+      checklistState = loadChecklist();
+      renderChecklist();
+
+      // Nav tabs
+      document.querySelectorAll(".desk-tab, .mob-tab").forEach(btn => {
+        btn.addEventListener("click", () => openTab(btn.dataset.tab));
+      });
+
+      // Day filter chips
+      document.querySelectorAll("#dayFilterBar .chip").forEach(chip => {
+        chip.addEventListener("click", () => setDayFilter(chip.dataset.day));
+      });
+
+      // Checklist filters
+      document.querySelectorAll("#checkFilterBar .chip").forEach(chip => {
+        chip.addEventListener("click", () => {
+          currentCheckFilter = chip.dataset.cat;
+          document.querySelectorAll("#checkFilterBar .chip").forEach(c => c.classList.toggle("active", c === chip));
+          renderChecklist();
+        });
+      });
+
+      document.getElementById("checkSearch").addEventListener("input", e => {
+        currentCheckQuery = e.target.value;
+        renderChecklist();
+      });
+
+      document.getElementById("addCheckForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const input = document.getElementById("addCheckInput");
+        const cat = document.getElementById("addCheckCat").value;
+        const text = input.value.trim();
+        if (!text) return;
+        checklistState.unshift({
+          id: "u_" + Date.now(),
+          cat,
+          title: text,
+          note: "직접 추가한 항목",
+          done: false,
+          custom: true
+        });
+        input.value = "";
+        saveChecklist();
+        renderChecklist();
+        showToast("준비물을 추가했습니다.");
+      });
+
+      document.getElementById("resetChecklistBtn").addEventListener("click", () => {
+        checklistState = DEFAULT_CHECKLIST.map(item => ({ ...item }));
+        saveChecklist();
+        renderChecklist();
+        showToast("체크리스트를 기본 상태로 초기화했습니다.");
+      });
+    });
+  </script>
+</body>
+</html>
