@@ -1331,6 +1331,144 @@
       margin: 0 auto 10px;
     }
 
+    /* Live Now / Next Schedule Card */
+    .live-card {
+      background: linear-gradient(135deg, #FFFFFF 0%, #EFF8FA 100%);
+      border: 1px solid #C6E3EA;
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-md);
+    }
+    .live-card.evening {
+      background: linear-gradient(135deg, #FFF7F4 0%, #F0F9FB 100%);
+      border-color: #F0C2B5;
+    }
+    .live-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .live-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ocean-deep);
+    }
+    .live-pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--coral);
+      box-shadow: 0 0 0 4px rgba(232, 113, 88, 0.22);
+      animation: livePulse 1.8s infinite;
+    }
+    @keyframes livePulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.18); opacity: 0.75; }
+    }
+    .live-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+    .live-slot {
+      background: #FFFFFF;
+      border: 1px solid var(--sand-line);
+      border-radius: 12px;
+      padding: 11px 13px;
+    }
+    .live-slot.is-now {
+      border-color: var(--ocean-bright);
+      background: #F4FBFD;
+    }
+    .live-slot.is-next {
+      border-color: #F0C2B5;
+      background: #FFFBF9;
+    }
+    .live-slot-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+      flex-wrap: wrap;
+    }
+    .live-slot-label { font-size: 0.72rem; font-weight: 700; color: var(--navy-muted); }
+    .live-slot-title { font-size: 0.92rem; font-weight: 700; color: var(--navy); margin: 0 0 3px; }
+    .live-slot-time { font-size: 0.77rem; color: var(--ocean-deep); font-weight: 600; }
+    .live-slot-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .evening-cta {
+      margin-top: 10px;
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--coral), #D95B42);
+      color: #FFFFFF;
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: 0 6px 16px rgba(232, 113, 88, 0.25);
+    }
+    .evening-cta:hover { filter: brightness(0.97); }
+    .sim-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 11px;
+      padding-top: 10px;
+      border-top: 1px dashed #D7E6EB;
+    }
+    .sim-label { font-size: 0.71rem; font-weight: 700; color: var(--navy-muted); margin-right: 2px; }
+    .sim-chip {
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.71rem;
+      font-weight: 600;
+      border: 1px solid var(--sand-line);
+      background: #FFFFFF;
+      color: var(--navy-mid);
+      transition: all 0.14s ease;
+    }
+    .sim-chip.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+    }
+
+    /* Timeline Past / Active / Next States */
+    .t-card.is-past {
+      opacity: 0.62;
+      background: #F9F8F5;
+    }
+    .t-card.is-past::before {
+      border-color: #9FB1BC;
+      background: #DCE4E8;
+    }
+    .t-card.is-now {
+      border: 2px solid var(--ocean-bright);
+      background: linear-gradient(180deg, #F0FAFD 0%, #FFFFFF 100%);
+      box-shadow: 0 8px 22px rgba(27, 166, 196, 0.18);
+    }
+    .t-card.is-now::before {
+      border-color: var(--coral);
+      background: var(--coral);
+      box-shadow: 0 0 0 4px rgba(232, 113, 88, 0.24);
+    }
+    .t-card.is-next {
+      border-color: #F0C2B5;
+      background: linear-gradient(180deg, #FFFAF8 0%, #FFFFFF 100%);
+    }
+
     /* Responsive Desktop */
     @media (min-width: 768px) {
       .desktop-tabs { display: inline-flex; }
@@ -1343,6 +1481,7 @@
       .budget-strip { grid-template-columns: repeat(4, 1fr); }
       .booking-grid { grid-template-columns: repeat(2, 1fr); }
       .photo-grid { grid-template-columns: repeat(3, 1fr); }
+      .live-grid { grid-template-columns: repeat(2, 1fr); }
       .toast { bottom: 28px; }
     }
   </style>
@@ -1470,6 +1609,8 @@
         </div>
       </div>
 
+      <div id="liveCardHome"></div>
+
       <!-- Quick Execution Buttons -->
       <div class="section-head">
         <div class="section-title-group">
@@ -1591,6 +1732,8 @@
         </div>
         <span class="section-sub">맵코드 · 전화번호 원클릭 복사</span>
       </div>
+
+      <div id="liveCardTimeline"></div>
 
       <div class="chip-bar" id="dayFilterBar">
         <button class="chip active" data-day="all">전체 보기</button>
@@ -2246,6 +2389,205 @@
     let diaryPhotos = [];   // { id, day, imageData, caption, author, createdAt }
     let diaryComments = []; // { id, day, text, author, createdAt }
     let checklistSyncReady = false;
+    let simulatedIso = null; // null = 실제 시간
+    let liveRefreshTimer = null;
+
+    const TRIP_DATES = {
+      1: "2027-01-31",
+      2: "2027-02-01",
+      3: "2027-02-02",
+      4: "2027-02-03"
+    };
+    const SIM_PRESETS = [
+      { label: "실제 시간", iso: null },
+      { label: "1/31 14:30", iso: "2027-01-31T14:30:00+09:00" },
+      { label: "2/1 08:30", iso: "2027-02-01T08:30:00+09:00" },
+      { label: "2/2 19:30", iso: "2027-02-02T19:30:00+09:00" }
+    ];
+
+    function getEffectiveNow() {
+      return simulatedIso ? new Date(simulatedIso) : new Date();
+    }
+    function getKstDateParts(d) {
+      // KST / JST are both UTC+9
+      const k = new Date(d.getTime() + 9 * 3600 * 1000);
+      const yyyy = k.getUTCFullYear();
+      const mm = String(k.getUTCMonth() + 1).padStart(2, "0");
+      const dd = String(k.getUTCDate()).padStart(2, "0");
+      const hh = String(k.getUTCHours()).padStart(2, "0");
+      const mi = String(k.getUTCMinutes()).padStart(2, "0");
+      return { dateStr: `${yyyy}-${mm}-${dd}`, hour: k.getUTCHours(), minute: k.getUTCMinutes(), timeStr: `${hh}:${mi}` };
+    }
+    function getActiveTripDay(d) {
+      const { dateStr } = getKstDateParts(d);
+      for (const [dayNum, ds] of Object.entries(TRIP_DATES)) {
+        if (ds === dateStr) return Number(dayNum);
+      }
+      return null;
+    }
+    function parseItemRange(dayNum, timeStr) {
+      const ds = TRIP_DATES[dayNum];
+      if (!ds || !timeStr) return null;
+      const matches = timeStr.match(/(\d{1,2}):(\d{2})/g);
+      if (!matches || !matches.length) return null;
+      const toMs = (hm) => {
+        const [h, m] = hm.split(":").map(Number);
+        return new Date(`${ds}T${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:00+09:00`).getTime();
+      };
+      const startMs = toMs(matches[0]);
+      const endMs = matches.length >= 2 ? toMs(matches[1]) : startMs + 30 * 60 * 1000;
+      return { startMs, endMs };
+    }
+    function formatDiffKorean(ms) {
+      const mins = Math.max(1, Math.round(ms / 60000));
+      if (mins < 60) return `${mins}분 후`;
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      return m ? `${h}시간 ${m}분 후` : `${h}시간 후`;
+    }
+    function getScheduleSnapshot(nowDate) {
+      const nowMs = nowDate.getTime();
+      const dayNum = getActiveTripDay(nowDate);
+      const { timeStr, hour } = getKstDateParts(nowDate);
+      const allEvents = [];
+      TIMELINE_DAYS.forEach(d => {
+        d.items.forEach(item => {
+          const range = parseItemRange(d.day, item.time);
+          if (range) allEvents.push({ day: d.day, item, ...range });
+        });
+      });
+      allEvents.sort((a, b) => a.startMs - b.startMs);
+
+      const current = dayNum ? allEvents.find(e => nowMs >= e.startMs && nowMs < e.endMs) || null : null;
+      const next = allEvents.find(e => e.startMs > nowMs) || null;
+      const isEvening = dayNum !== null && hour >= 19;
+      return { nowMs, dayNum, timeStr, current, next, isEvening };
+    }
+    function jumpToDiary(dayNum) {
+      openTab("timeline", dayNum || 1);
+      setTimeout(() => {
+        const el = document.querySelector(`[data-diary-day="${dayNum || 1}"]`);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 120);
+    }
+    function renderLiveCardInto(elId) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      const now = getEffectiveNow();
+      const snap = getScheduleSnapshot(now);
+      const { dateStr, timeStr } = getKstDateParts(now);
+
+      const headerLabel = snap.dayNum
+        ? `Day ${snap.dayNum} · ${dateStr} ${timeStr} ${simulatedIso ? "(미리보기)" : "(현재 시각)"}`
+        : `${simulatedIso ? "미리보기" : "실시간 가이드"} · ${dateStr} ${timeStr}`;
+
+      const nowHtml = snap.current
+        ? `<div class="live-slot is-now">
+            <div class="live-slot-top">
+              <span class="live-slot-label">지금 진행 중</span>
+              <span class="pill pill-coral">진행 중</span>
+            </div>
+            <div class="live-slot-title">${escapeHtml(snap.current.item.title)}</div>
+            <div class="live-slot-time">Day ${snap.current.day} · ${escapeHtml(snap.current.item.time)}</div>
+            ${snap.current.item.place ? `<div class="live-slot-actions">
+              <a class="mini-btn map-btn" href="${snap.current.item.place.mapUrl}" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>
+              ${snap.current.item.place.mapcode ? `<button type="button" class="mini-btn copy-btn" data-live-copy="${escapeHtml(snap.current.item.place.mapcode)}" data-live-label="맵코드 복사">맵코드 ${escapeHtml(snap.current.item.place.mapcode)}</button>` : ""}
+            </div>` : ""}
+          </div>`
+        : `<div class="live-slot">
+            <div class="live-slot-top">
+              <span class="live-slot-label">지금 상태</span>
+              <span class="pill pill-ocean">${snap.dayNum ? "여유 시간" : (now.getTime() < new Date("2027-01-31T00:00:00+09:00").getTime() ? "출발 전" : "여행 종료")}</span>
+            </div>
+            <div class="live-slot-title">${snap.dayNum ? "다음 일정까지 자유 시간입니다" : (now.getTime() < new Date("2027-01-31T00:00:00+09:00").getTime() ? "오키나와 출발 준비 중" : "오키나와 3박 4일 완료")}</div>
+            <div class="live-slot-time">${snap.dayNum ? `Day ${snap.dayNum} 일정 진행 중` : "2027.01.31(일) – 02.03(수)"}</div>
+          </div>`;
+
+      const nextHtml = snap.next
+        ? `<div class="live-slot is-next">
+            <div class="live-slot-top">
+              <span class="live-slot-label">다음 일정</span>
+              <span class="pill pill-warn">${snap.next.startMs - snap.nowMs < 24 * 3600 * 1000 ? formatDiffKorean(snap.next.startMs - snap.nowMs) : `Day ${snap.next.day}`}</span>
+            </div>
+            <div class="live-slot-title">${escapeHtml(snap.next.item.title)}</div>
+            <div class="live-slot-time">Day ${snap.next.day} · ${escapeHtml(snap.next.item.time)}</div>
+            ${snap.next.item.place ? `<div class="live-slot-actions">
+              <a class="mini-btn map-btn" href="${snap.next.item.place.mapUrl}" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>
+              ${snap.next.item.place.mapcode ? `<button type="button" class="mini-btn copy-btn" data-live-copy="${escapeHtml(snap.next.item.place.mapcode)}" data-live-label="맵코드 복사">맵코드 ${escapeHtml(snap.next.item.place.mapcode)}</button>` : ""}
+            </div>` : ""}
+          </div>`
+        : `<div class="live-slot">
+            <div class="live-slot-top">
+              <span class="live-slot-label">다음 일정</span>
+              <span class="pill pill-ok">모든 일정 완료</span>
+            </div>
+            <div class="live-slot-title">오늘의 사진과 기록을 둘러보세요</div>
+            <div class="live-slot-time">3박 4일 추억 아카이브</div>
+          </div>`;
+
+      const eveningCta = snap.isEvening
+        ? `<button type="button" class="evening-cta" data-jump-diary="${snap.dayNum}">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            오늘의 사진 &amp; 한 줄 일기 남기기 (Day ${snap.dayNum} 마무리)
+          </button>`
+        : "";
+
+      const simChips = SIM_PRESETS.map(p => {
+        const active = (p.iso === null && simulatedIso === null) || p.iso === simulatedIso;
+        return `<button type="button" class="sim-chip ${active ? "active" : ""}" data-sim-iso="${p.iso || ""}">${escapeHtml(p.label)}</button>`;
+      }).join("");
+
+      el.innerHTML = `
+        <div class="live-card ${snap.isEvening ? "evening" : ""}">
+          <div class="live-head">
+            <span class="live-kicker"><span class="live-pulse"></span>지금 / 다음 일정 · ${escapeHtml(headerLabel)}</span>
+            ${snap.dayNum ? `<button type="button" class="mini-btn" data-jump-live-day="${snap.dayNum}">Day ${snap.dayNum} 보기 →</button>` : ""}
+          </div>
+          <div class="live-grid">${nowHtml}${nextHtml}</div>
+          ${eveningCta}
+          <div class="sim-bar">
+            <span class="sim-label">시간대 미리보기</span>
+            ${simChips}
+          </div>
+        </div>
+      `;
+
+      el.querySelectorAll("[data-live-copy]").forEach(btn => {
+        btn.addEventListener("click", () => copyText(btn.dataset.liveCopy, btn.dataset.liveLabel));
+      });
+      el.querySelectorAll("[data-jump-live-day]").forEach(btn => {
+        btn.addEventListener("click", () => openTab("timeline", Number(btn.dataset.jumpLiveDay)));
+      });
+      el.querySelectorAll("[data-jump-diary]").forEach(btn => {
+        btn.addEventListener("click", () => jumpToDiary(Number(btn.dataset.jumpDiary)));
+      });
+      el.querySelectorAll("[data-sim-iso]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const val = btn.dataset.simIso || null;
+          simulatedIso = val;
+          const activeDay = getActiveTripDay(getEffectiveNow());
+          if (activeDay) {
+            currentDayFilter = String(activeDay);
+            document.querySelectorAll("#dayFilterBar .chip").forEach(c => {
+              c.classList.toggle("active", c.dataset.day === currentDayFilter);
+            });
+          } else {
+            currentDayFilter = "all";
+            document.querySelectorAll("#dayFilterBar .chip").forEach(c => {
+              c.classList.toggle("active", c.dataset.day === "all");
+            });
+          }
+          refreshLiveViews();
+          showToast(val ? `시간대 미리보기: ${btn.textContent}` : "실제 현재 시간으로 복귀했습니다.");
+        });
+      });
+    }
+    function refreshLiveViews() {
+      updateDDay();
+      renderLiveCardInto("liveCardHome");
+      renderLiveCardInto("liveCardTimeline");
+      renderTimeline();
+    }
     let checklistState = [];
     let currentDayFilter = "all";
     let currentCheckFilter = "all";
@@ -2293,7 +2635,7 @@
     // ==================== D-DAY CALCULATOR ====================
     function updateDDay() {
       const el = document.getElementById("ddayText");
-      const now = new Date();
+      const now = getEffectiveNow();
       const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
       const start = new Date(2027, 0, 31); // 2027-01-31
       const end = new Date(2027, 1, 3);    // 2027-02-03
@@ -2450,11 +2792,30 @@
             <div class="day-banner-cost">${escapeHtml(d.costLabel)}</div>
           </div>
           <div class="timeline-list">
-            ${d.items.map(item => `
-              <article class="t-card ${item.highlight === "action" ? "highlight-action" : ""} ${item.warn ? "warn-card" : ""}">
+            ${d.items.map(item => {
+              const snap = getScheduleSnapshot(getEffectiveNow());
+              const range = parseItemRange(d.day, item.time);
+              let stateClass = "";
+              let stateBadge = "";
+              if ((snap.dayNum !== null || simulatedIso) && range) {
+                if (snap.nowMs >= range.endMs) {
+                  stateClass = "is-past";
+                  stateBadge = `<span class="pill pill-neutral">✓ 완료</span>`;
+                } else if (snap.nowMs >= range.startMs && snap.nowMs < range.endMs) {
+                  stateClass = "is-now";
+                  stateBadge = `<span class="pill pill-coral">진행 중</span>`;
+                } else if (snap.next && snap.next.day === d.day && snap.next.item.time === item.time && snap.next.item.title === item.title) {
+                  stateClass = "is-next";
+                  const diffTxt = (snap.next.startMs - snap.nowMs < 24 * 3600 * 1000) ? formatDiffKorean(snap.next.startMs - snap.nowMs) : "다음";
+                  stateBadge = `<span class="pill pill-warn">${escapeHtml(diffTxt)}</span>`;
+                }
+              }
+              return `
+              <article class="t-card ${item.highlight === "action" ? "highlight-action" : ""} ${item.warn ? "warn-card" : ""} ${stateClass}">
                 <div class="t-top">
                   <span class="t-time">${escapeHtml(item.time)}</span>
                   <div class="t-badges">
+                    ${stateBadge}
                     <span class="pill ${item.cat === "액션캠" ? "pill-coral" : "pill-ocean"}">${escapeHtml(item.cat)}</span>
                     <span class="pill ${getStatusPillClass(item.status)}">${escapeHtml(item.status)}</span>
                   </div>
@@ -2465,7 +2826,8 @@
                 ${renderPlaceBox(item.place)}
                 ${item.showKeramaAccordion ? renderKeramaAccordion() : ""}
               </article>
-            `).join("")}
+            `;
+            }).join("")}
           </div>
           ${renderDayDiary(d.day, d.dateLabel)}
         </div>
@@ -3067,10 +3429,21 @@
     // ==================== INIT ====================
 
     document.addEventListener("DOMContentLoaded", () => {
-      updateDDay();
       loadLocalDiary();
       renderHome();
-      renderTimeline();
+      const todayTripDay = getActiveTripDay(getEffectiveNow());
+      if (todayTripDay) {
+        currentDayFilter = String(todayTripDay);
+        document.querySelectorAll("#dayFilterBar .chip").forEach(c => {
+          c.classList.toggle("active", c.dataset.day === currentDayFilter);
+        });
+        openTab("timeline", todayTripDay);
+      }
+      refreshLiveViews();
+      if (liveRefreshTimer) clearInterval(liveRefreshTimer);
+      liveRefreshTimer = setInterval(() => {
+        if (!simulatedIso) refreshLiveViews();
+      }, 60000);
       renderBookings();
       checklistState = loadChecklist();
       renderChecklist();
