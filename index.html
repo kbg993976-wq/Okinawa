@@ -13,6 +13,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
+  <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <title>OKINAWA — 오키나와 3박 4일 리조트 매거진 가이드</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1025,6 +1027,310 @@
     }
     .mag-footer .serif { font-family: var(--serif); letter-spacing: 0.1em; color: var(--ocean-deep); font-weight: 600; }
 
+    /* Sync Header Button */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .sync-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--sand-card);
+      border: 1px solid var(--sand-line);
+      color: var(--navy-mid);
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+    .sync-btn:hover { border-color: var(--ocean-bright); color: var(--ocean-deep); }
+    .sync-btn.live {
+      background: var(--ok-bg);
+      border-color: #B4E5CC;
+      color: var(--ok-text);
+    }
+    .sync-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #9FB1BC;
+    }
+    .sync-btn.live .sync-dot {
+      background: #149A5E;
+      box-shadow: 0 0 0 3px rgba(20, 154, 94, 0.18);
+    }
+    @media all and (display-mode: standalone) {
+      .top-nav .sync-btn {
+        background: rgba(255, 255, 255, 0.16);
+        border-color: rgba(255, 255, 255, 0.28);
+        color: #FFFFFF;
+      }
+      .top-nav .sync-btn.live {
+        background: rgba(20, 154, 94, 0.34);
+        border-color: rgba(154, 240, 198, 0.55);
+      }
+    }
+
+    /* Day Photo & One-line Diary Card */
+    .diary-card {
+      margin-top: 14px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F7FBFC 100%);
+      border: 1px solid #CFE6EC;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .diary-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .diary-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--ocean-deep);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0;
+    }
+    .diary-upload-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--ocean-deep);
+      color: #FFFFFF;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .diary-upload-label:hover { background: #08586F; }
+    .diary-caption-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .diary-input {
+      flex: 1 1 160px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--sand-line);
+      background: #FFFFFF;
+      font-size: 0.82rem;
+      font-family: inherit;
+      color: var(--navy);
+      outline: none;
+    }
+    .diary-input:focus { border-color: var(--ocean-bright); }
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .photo-item {
+      background: #FFFFFF;
+      border: 1px solid var(--sand-line);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .photo-thumb {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
+      background: var(--sand-soft);
+    }
+    .photo-meta {
+      padding: 8px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .photo-caption {
+      font-size: 0.78rem;
+      color: var(--navy);
+      font-weight: 500;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+    .photo-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      font-size: 0.7rem;
+      color: var(--navy-muted);
+    }
+    .photo-btns { display: flex; gap: 4px; }
+    .photo-act {
+      padding: 3px 6px;
+      border-radius: 6px;
+      font-size: 0.69rem;
+      font-weight: 600;
+      border: 1px solid var(--sand-line);
+      background: var(--sand-bg);
+      color: var(--navy-mid);
+    }
+    .photo-act:hover { border-color: var(--ocean-deep); color: var(--ocean-deep); }
+    .photo-act.del:hover { border-color: var(--coral); color: var(--coral-dark); background: var(--coral-soft); }
+    .photo-empty {
+      font-size: 0.8rem;
+      color: var(--navy-muted);
+      text-align: center;
+      padding: 16px 10px;
+      border: 1px dashed #CEE2E8;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      background: rgba(255, 255, 255, 0.7);
+    }
+    .comments-box {
+      border-top: 1px dashed #D6E7EC;
+      padding-top: 12px;
+    }
+    .comments-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--navy-mid);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .comment-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 9px;
+    }
+    .comment-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: #FFFFFF;
+      border: 1px solid var(--sand-line);
+      font-size: 0.8rem;
+    }
+    .comment-author {
+      font-weight: 700;
+      color: var(--ocean-deep);
+      margin-right: 6px;
+      font-size: 0.76rem;
+    }
+    .comment-time {
+      font-size: 0.68rem;
+      color: var(--navy-muted);
+      margin-left: 6px;
+    }
+    .comment-form {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nick-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--coral-dark);
+      background: var(--coral-soft);
+      padding: 3px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    /* Modals & Lightbox */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(16, 42, 58, 0.56);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 480px;
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+      background: var(--sand-card);
+      border: 1px solid var(--sand-line);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(10, 30, 44, 0.28);
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .modal-title { font-size: 1.05rem; font-weight: 700; margin: 0; color: var(--navy); }
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: var(--sand-soft);
+      color: var(--navy-mid);
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-field { margin-bottom: 12px; }
+    .modal-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--navy-mid);
+      margin-bottom: 5px;
+    }
+    .modal-textarea {
+      width: 100%;
+      min-height: 128px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--sand-line);
+      background: var(--sand-bg);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.75rem;
+      color: var(--navy);
+      resize: vertical;
+      outline: none;
+    }
+    .modal-textarea:focus { border-color: var(--ocean-bright); }
+    .modal-hint { font-size: 0.75rem; color: var(--navy-muted); line-height: 1.5; margin: 6px 0 0; }
+    .modal-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 70vh;
+      border-radius: 14px;
+      display: block;
+      margin: 0 auto 10px;
+    }
+
     /* Responsive Desktop */
     @media (min-width: 768px) {
       .desktop-tabs { display: inline-flex; }
@@ -1036,6 +1342,7 @@
       .day-overview-grid { grid-template-columns: repeat(2, 1fr); }
       .budget-strip { grid-template-columns: repeat(4, 1fr); }
       .booking-grid { grid-template-columns: repeat(2, 1fr); }
+      .photo-grid { grid-template-columns: repeat(3, 1fr); }
       .toast { bottom: 28px; }
     }
   </style>
@@ -1066,9 +1373,15 @@
           체크리스트
         </button>
       </nav>
-      <div class="offline-pill" id="pwaStatusPill" title="핵심 예약번호·맵코드·일정 오프라인 내장">
-        <span class="offline-dot"></span>
-        <span id="pwaStatusText">오프라인 내장</span>
+      <div class="header-actions">
+        <button type="button" class="sync-btn" id="openSyncBtn" title="실시간 동기화 설정">
+          <span class="sync-dot"></span>
+          <span id="syncBtnText">로컬 모드</span>
+        </button>
+        <div class="offline-pill" id="pwaStatusPill" title="핵심 예약번호·맵코드·일정 오프라인 내장">
+          <span class="offline-dot"></span>
+          <span id="pwaStatusText">오프라인 내장</span>
+        </div>
       </div>
     </div>
   </header>
@@ -1387,6 +1700,54 @@
       체크리스트
     </button>
   </nav>
+
+  <!-- Sync Settings Modal -->
+  <div class="modal-backdrop" id="syncModal" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 class="modal-title" id="syncModalTitle">실시간 동기화 설정 (Firestore)</h3>
+        <button type="button" class="modal-close" id="closeSyncBtn" aria-label="닫기">×</button>
+      </div>
+      <div class="security-banner" style="margin-bottom:12px;">
+        <div>
+          <strong>현재 상태:</strong> <span id="syncStatusDetail">로컬 모드 (브라우저 저장)</span><br />
+          <span>Firebase <strong>무료 Spark 요금제(Firestore 전용)</strong>만 사용하며, Storage 없이 사진을 자동 압축(최대 900px, JPEG 0.72)해 저장합니다.</span>
+        </div>
+      </div>
+      <div class="modal-field">
+        <label class="modal-label" for="nicknameInput">작성자 닉네임 (댓글 · 사진에 표시)</label>
+        <input type="text" class="diary-input" id="nicknameInput" style="width:100%;" placeholder="예: 병기, 지원" maxlength="16" />
+        <div style="display:flex; gap:6px; margin-top:6px;">
+          <button type="button" class="mini-btn" data-nick-preset="병기">병기</button>
+          <button type="button" class="mini-btn" data-nick-preset="지원">지원</button>
+        </div>
+      </div>
+      <div class="modal-field">
+        <label class="modal-label" for="firebaseConfigInput">firebaseConfig JSON 붙여넣기</label>
+        <textarea class="modal-textarea" id="firebaseConfigInput" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}'></textarea>
+        <p class="modal-hint">Firebase 콘솔 → 프로젝트 설정 → 웹 앱의 <code>firebaseConfig</code> 객체(또는 JSON)를 그대로 붙여넣고 <strong>저장 &amp; 연결</strong>을 누르세요. 비워 두면 오프라인/로컬 모드로 완벽히 동작합니다.</p>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="mini-btn map-btn" id="saveSyncConfigBtn">저장 &amp; 연결</button>
+        <button type="button" class="mini-btn" id="disconnectSyncBtn">로컬 모드로 해제</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Photo Lightbox Modal -->
+  <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+    <div class="modal-card" style="max-width:680px; text-align:center;">
+      <div class="modal-head">
+        <h3 class="modal-title" id="lightboxTitle" style="font-size:0.95rem;">오늘의 사진</h3>
+        <button type="button" class="modal-close" id="closeLightboxBtn" aria-label="닫기">×</button>
+      </div>
+      <img id="lightboxImg" class="lightbox-img" src="" alt="오키나와 여행 사진" />
+      <p id="lightboxMeta" style="font-size:0.8rem; color:var(--navy-mid); margin:0 0 12px;"></p>
+      <div class="modal-actions" style="justify-content:center;">
+        <a id="lightboxDownload" class="mini-btn map-btn" download="okinawa-photo.jpg" href="#">JPG 저장</a>
+      </div>
+    </div>
+  </div>
 
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1857,7 +2218,34 @@
       { id: "g_boiler", cat: "전자·의류·위생", title: "집 출발 전 보일러 외출 모드 전환 & 문단속", note: "동파 방지(1월 말 출발) & 전원/가스 확인", done: false }
     ];
 
+    // ==================== FIREBASE CONFIG (SPARK FREE / FIRESTORE ONLY) ====================
+    // 나중에 Firebase 콘솔에서 발급받은 설정값을 아래에 채우면 모든 기기에서 자동 연결됩니다.
+    // 예: const FIREBASE_CONFIG = { apiKey: "...", authDomain: "...", projectId: "...", appId: "..." };
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyCho6rc4TLSpcW8KUKhdbqGGJl8JfP3epM",
+      authDomain: "okinawa-guide-dad55.firebaseapp.com",
+      projectId: "okinawa-guide-dad55",
+      storageBucket: "okinawa-guide-dad55.firebasestorage.app",
+      messagingSenderId: "442242429694",
+      appId: "1:442242429694:web:acfb00d6468b7509e9abaf"
+    };
+    const TRIP_DOC_PATH = "okinawa_trips/okinawa_2027";
+    const MAX_PHOTO_WIDTH = 900;
+    const PHOTO_QUALITY = 0.72;
+    const MAX_DOC_BYTES = 860000; // Firestore 1MB 문서 한도 안전 마진
+
     const STORAGE_KEY = "okinawa_2027_checklist_v1";
+    const STORAGE_FB_KEY = "okinawa_2027_firebase_config_v1";
+    const STORAGE_NICK_KEY = "okinawa_2027_nickname_v1";
+    const STORAGE_PHOTOS_KEY = "okinawa_2027_diary_photos_v1";
+    const STORAGE_COMMENTS_KEY = "okinawa_2027_diary_comments_v1";
+
+    let db = null;
+    let isCloudLive = false;
+    let cloudUnsubs = [];
+    let diaryPhotos = [];   // { id, day, imageData, caption, author, createdAt }
+    let diaryComments = []; // { id, day, text, author, createdAt }
+    let checklistSyncReady = false;
     let checklistState = [];
     let currentDayFilter = "all";
     let currentCheckFilter = "all";
@@ -2079,6 +2467,7 @@
               </article>
             `).join("")}
           </div>
+          ${renderDayDiary(d.day, d.dateLabel)}
         </div>
       `).join("");
 
@@ -2092,6 +2481,7 @@
           btn.nextElementSibling.classList.toggle("open", !open);
         });
       });
+      bindDiaryEvents(container);
     }
 
     // ==================== RENDER BOOKINGS ====================
@@ -2215,22 +2605,470 @@
           if (!target) return;
           target.done = !target.done;
           saveChecklist();
+          syncChecklistItemToCloud(target);
           renderChecklist();
         });
       });
       container.querySelectorAll("[data-del-id]").forEach(btn => {
         btn.addEventListener("click", () => {
-          checklistState = checklistState.filter(i => i.id !== btn.dataset.delId);
+          const delId = btn.dataset.delId;
+          checklistState = checklistState.filter(i => i.id !== delId);
           saveChecklist();
+          deleteChecklistItemFromCloud(delId);
           renderChecklist();
           showToast("항목을 삭제했습니다.");
         });
       });
     }
 
+    // ==================== NICKNAME & LOCAL DIARY STORAGE ====================
+    function getNickname() {
+      try {
+        return (localStorage.getItem(STORAGE_NICK_KEY) || "병기").trim() || "병기";
+      } catch (_) { return "병기"; }
+    }
+    function setNickname(name) {
+      const clean = (name || "병기").trim().slice(0, 16) || "병기";
+      try { localStorage.setItem(STORAGE_NICK_KEY, clean); } catch (_) {}
+      document.querySelectorAll(".nick-badge").forEach(el => {
+        el.textContent = clean;
+      });
+    }
+    function loadLocalDiary() {
+      try {
+        const p = JSON.parse(localStorage.getItem(STORAGE_PHOTOS_KEY) || "[]");
+        if (Array.isArray(p)) diaryPhotos = p;
+      } catch (_) {}
+      try {
+        const c = JSON.parse(localStorage.getItem(STORAGE_COMMENTS_KEY) || "[]");
+        if (Array.isArray(c)) diaryComments = c;
+      } catch (_) {}
+    }
+    function saveLocalPhotos() {
+      try { localStorage.setItem(STORAGE_PHOTOS_KEY, JSON.stringify(diaryPhotos)); } catch (_) {}
+    }
+    function saveLocalComments() {
+      try { localStorage.setItem(STORAGE_COMMENTS_KEY, JSON.stringify(diaryComments)); } catch (_) {}
+    }
+    function formatShortTime(ts) {
+      if (!ts) return "";
+      const d = new Date(ts);
+      if (isNaN(d.getTime())) return "";
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const dd = String(d.getDate()).padStart(2, "0");
+      const hh = String(d.getHours()).padStart(2, "0");
+      const mi = String(d.getMinutes()).padStart(2, "0");
+      return `${mm}/${dd} ${hh}:${mi}`;
+    }
+
+    // ==================== PHOTO COMPRESSION (<canvas>, < 1MB) ====================
+    function compressImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("파일을 읽을 수 없습니다."));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("이미지 형식을 확인할 수 없습니다."));
+          img.onload = () => {
+            let width = img.naturalWidth || img.width;
+            let height = img.naturalHeight || img.height;
+            if (width > MAX_PHOTO_WIDTH) {
+              height = Math.round((height * MAX_PHOTO_WIDTH) / width);
+              width = MAX_PHOTO_WIDTH;
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#FFFFFF";
+            ctx.fillRect(0, 0, width, height);
+            ctx.drawImage(img, 0, 0, width, height);
+
+            let quality = PHOTO_QUALITY;
+            let dataUrl = canvas.toDataURL("image/jpeg", quality);
+            // Step down quality if still near Firestore 1MB limit
+            while (dataUrl.length > MAX_DOC_BYTES && quality > 0.35) {
+              quality -= 0.1;
+              dataUrl = canvas.toDataURL("image/jpeg", quality);
+            }
+            if (dataUrl.length > MAX_DOC_BYTES) {
+              // Scale down once more to 680px max width
+              const scale = 680 / width;
+              canvas.width = Math.round(width * scale);
+              canvas.height = Math.round(height * scale);
+              ctx.fillStyle = "#FFFFFF";
+              ctx.fillRect(0, 0, canvas.width, canvas.height);
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+              dataUrl = canvas.toDataURL("image/jpeg", 0.62);
+            }
+            if (dataUrl.length > 980000) {
+              reject(new Error("사진 용량이 1MB 제한을 초과했습니다. 다른 사진을 선택해 주세요."));
+              return;
+            }
+            resolve({ dataUrl, kb: Math.round((dataUrl.length * 0.75) / 1024) });
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // ==================== RENDER DAY DIARY & COMMENTS ====================
+    function renderDayDiary(day, dateLabel) {
+      const photos = diaryPhotos
+        .filter(p => Number(p.day) === Number(day))
+        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      const comments = diaryComments
+        .filter(c => Number(c.day) === Number(day))
+        .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+      const nick = getNickname();
+
+      const photoGrid = photos.length
+        ? `<div class="photo-grid">${photos.map(p => `
+            <div class="photo-item">
+              <img class="photo-thumb" src="${p.imageData}" alt="${escapeHtml(p.caption || `Day ${day} 사진`)}" data-lightbox-id="${escapeHtml(p.id)}" loading="lazy" />
+              <div class="photo-meta">
+                ${p.caption ? `<div class="photo-caption">${escapeHtml(p.caption)}</div>` : ""}
+                <div class="photo-foot">
+                  <span>${escapeHtml(p.author || "여행자")} · ${escapeHtml(formatShortTime(p.createdAt))}</span>
+                  <div class="photo-btns">
+                    <a class="photo-act" href="${p.imageData}" download="okinawa-day${day}-${escapeHtml(p.id)}.jpg" title="사진 저장">저장</a>
+                    <button type="button" class="photo-act del" data-del-photo="${escapeHtml(p.id)}" title="사진 삭제">삭제</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `).join("")}</div>`
+        : `<div class="photo-empty">아직 업로드된 사진이 없어요. 오늘의 오키나와 순간을 남겨 보세요.</div>`;
+
+      const commentList = comments.length
+        ? `<div class="comment-list">${comments.map(c => `
+            <div class="comment-item">
+              <div style="min-width:0; word-break:break-word;">
+                <span class="comment-author">${escapeHtml(c.author || "여행자")}</span>
+                <span>${escapeHtml(c.text)}</span>
+                <span class="comment-time">${escapeHtml(formatShortTime(c.createdAt))}</span>
+              </div>
+              <button type="button" class="photo-act del" data-del-comment="${escapeHtml(c.id)}" style="flex-shrink:0;">삭제</button>
+            </div>
+          `).join("")}</div>`
+        : `<div style="font-size:0.78rem; color:var(--navy-muted); margin-bottom:9px;">첫 한 줄 일기를 남겨 보세요.</div>`;
+
+      return `
+        <div class="diary-card" data-diary-day="${day}">
+          <div class="diary-head">
+            <h4 class="diary-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              Day ${day} 오늘의 사진 &amp; 한 줄 일기
+              <span class="pill ${isCloudLive ? "pill-ok" : "pill-neutral"}" style="font-size:0.66rem;">${isCloudLive ? "실시간" : "로컬"}</span>
+            </h4>
+            <label class="diary-upload-label">
+              + 사진 올리기
+              <input type="file" accept="image/*" multiple hidden data-upload-day="${day}" />
+            </label>
+          </div>
+          <div class="diary-caption-row">
+            <input type="text" class="diary-input" data-caption-day="${day}" placeholder="사진과 함께 남길 한 줄 캡션 (선택)" maxlength="120" />
+          </div>
+          ${photoGrid}
+          <div class="comments-box">
+            <div class="comments-title">
+              <span>한 줄 일기 · 댓글 (${comments.length})</span>
+              <span class="nick-badge" data-open-nick="true" title="닉네임 변경">${escapeHtml(nick)}</span>
+            </div>
+            ${commentList}
+            <form class="comment-form" data-comment-form="${day}">
+              <input type="text" class="diary-input" data-comment-input="${day}" placeholder="Day ${day} (${escapeHtml(dateLabel)}) 한 줄 기록..." maxlength="240" />
+              <button type="submit" class="mini-btn map-btn" style="padding:8px 13px; border-radius:10px;">등록</button>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindDiaryEvents(root) {
+      // Photo upload (canvas compress + Firestore / local fallback)
+      root.querySelectorAll("[data-upload-day]").forEach(input => {
+        input.addEventListener("change", async (e) => {
+          const day = Number(input.dataset.uploadDay);
+          const files = Array.from(e.target.files || []);
+          if (!files.length) return;
+          const capInput = root.querySelector(`[data-caption-day="${day}"]`);
+          const caption = capInput ? capInput.value.trim() : "";
+          const author = getNickname();
+
+          let uploaded = 0;
+          for (const file of files) {
+            try {
+              const { dataUrl, kb } = await compressImageFile(file);
+              const docId = `p_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+              const item = {
+                id: docId,
+                day,
+                imageData: dataUrl,
+                caption,
+                author,
+                createdAt: Date.now(),
+                sizeKb: kb
+              };
+              if (isCloudLive && db) {
+                await db.doc(`${TRIP_DOC_PATH}/diary_photos/${docId}`).set(item);
+              } else {
+                diaryPhotos.unshift(item);
+                saveLocalPhotos();
+              }
+              uploaded++;
+            } catch (err) {
+              showToast(err.message || "사진 압축 중 오류가 발생했습니다.");
+            }
+          }
+          if (uploaded) {
+            if (capInput) capInput.value = "";
+            if (!isCloudLive) renderTimeline();
+            showToast(`사진 ${uploaded}장을 업로드했습니다${isCloudLive ? " (실시간 공유)" : " (로컬 저장)"}.`);
+          }
+          input.value = "";
+        });
+      });
+
+      // Photo lightbox
+      root.querySelectorAll("[data-lightbox-id]").forEach(img => {
+        img.addEventListener("click", () => {
+          const p = diaryPhotos.find(x => x.id === img.dataset.lightboxId);
+          if (!p) return;
+          document.getElementById("lightboxTitle").textContent = `Day ${p.day} · ${p.caption || "오늘의 사진"}`;
+          document.getElementById("lightboxImg").src = p.imageData;
+          document.getElementById("lightboxMeta").textContent = `${p.author || "여행자"} · ${formatShortTime(p.createdAt)}${p.sizeKb ? ` · ${p.sizeKb}KB` : ""}`;
+          const dl = document.getElementById("lightboxDownload");
+          dl.href = p.imageData;
+          dl.download = `okinawa-day${p.day}-${p.id}.jpg`;
+          document.getElementById("lightboxModal").classList.add("open");
+        });
+      });
+
+      // Delete photo
+      root.querySelectorAll("[data-del-photo]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const id = btn.dataset.delPhoto;
+          if (isCloudLive && db) {
+            try {
+              await db.doc(`${TRIP_DOC_PATH}/diary_photos/${id}`).delete();
+              showToast("사진을 삭제했습니다.");
+            } catch (_) {
+              showToast("삭제에 실패했습니다. 네트워크를 확인하세요.");
+            }
+          } else {
+            diaryPhotos = diaryPhotos.filter(p => p.id !== id);
+            saveLocalPhotos();
+            renderTimeline();
+            showToast("사진을 삭제했습니다.");
+          }
+        });
+      });
+
+      // Add comment
+      root.querySelectorAll("[data-comment-form]").forEach(form => {
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const day = Number(form.dataset.commentForm);
+          const input = form.querySelector(`[data-comment-input="${day}"]`);
+          const text = input ? input.value.trim() : "";
+          if (!text) return;
+          const id = `c_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+          const item = { id, day, text, author: getNickname(), createdAt: Date.now() };
+          input.value = "";
+          if (isCloudLive && db) {
+            try {
+              await db.doc(`${TRIP_DOC_PATH}/diary_comments/${id}`).set(item);
+              showToast("댓글을 실시간 등록했습니다.");
+            } catch (_) {
+              diaryComments.push(item);
+              saveLocalComments();
+              renderTimeline();
+              showToast("오프라인 상태라 로컬에 임시 저장했습니다.");
+            }
+          } else {
+            diaryComments.push(item);
+            saveLocalComments();
+            renderTimeline();
+            showToast("한 줄 일기를 등록했습니다.");
+          }
+        });
+      });
+
+      // Delete comment
+      root.querySelectorAll("[data-del-comment]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const id = btn.dataset.delComment;
+          if (isCloudLive && db) {
+            try {
+              await db.doc(`${TRIP_DOC_PATH}/diary_comments/${id}`).delete();
+              showToast("댓글을 삭제했습니다.");
+            } catch (_) {
+              showToast("삭제에 실패했습니다.");
+            }
+          } else {
+            diaryComments = diaryComments.filter(c => c.id !== id);
+            saveLocalComments();
+            renderTimeline();
+            showToast("댓글을 삭제했습니다.");
+          }
+        });
+      });
+
+      // Clicking nickname badge opens Sync/Nickname modal
+      root.querySelectorAll("[data-open-nick]").forEach(el => {
+        el.addEventListener("click", () => {
+          document.getElementById("nicknameInput").value = getNickname();
+          document.getElementById("syncModal").classList.add("open");
+        });
+      });
+    }
+
+    // ==================== FIRESTORE SYNC ENGINE ====================
+    function getActiveFirebaseConfig() {
+      if (FIREBASE_CONFIG && FIREBASE_CONFIG.projectId) return FIREBASE_CONFIG;
+      try {
+        const raw = localStorage.getItem(STORAGE_FB_KEY);
+        if (!raw) return null;
+        return JSON.parse(raw);
+      } catch (_) { return null; }
+    }
+
+    function parseFirebaseConfigInput(rawText) {
+      let s = (rawText || "").trim();
+      if (!s) return null;
+      // Support raw JS snippet: const firebaseConfig = { ... };
+      const match = s.match(/\{[\s\S]*\}/);
+      if (!match) throw new Error("JSON 객체({ ... }) 형식을 찾을 수 없습니다.");
+      let objStr = match[0];
+      try {
+        return JSON.parse(objStr);
+      } catch (_) {
+        // Quote unquoted JS keys & convert single quotes to double quotes
+        objStr = objStr
+          .replace(/\/\/[^\n]*/g, "")
+          .replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":')
+          .replace(/'/g, '"')
+          .replace(/,\s*([}\]])/g, "$1");
+        return JSON.parse(objStr);
+      }
+    }
+
+    function updateSyncUI(live, msg) {
+      isCloudLive = !!live;
+      const btn = document.getElementById("openSyncBtn");
+      const txt = document.getElementById("syncBtnText");
+      const detail = document.getElementById("syncStatusDetail");
+      if (btn) btn.classList.toggle("live", isCloudLive);
+      if (txt) txt.textContent = isCloudLive ? "실시간 ON" : "로컬 모드";
+      if (detail) detail.textContent = msg || (isCloudLive ? "Firestore 실시간 연결됨" : "로컬 모드 (브라우저 저장)");
+    }
+
+    function stopCloudListeners() {
+      cloudUnsubs.forEach(fn => { try { fn(); } catch (_) {} });
+      cloudUnsubs = [];
+    }
+
+    function syncChecklistItemToCloud(item) {
+      if (!isCloudLive || !db || !item) return;
+      db.doc(`${TRIP_DOC_PATH}/checklist/${item.id}`).set(item).catch(() => {});
+    }
+
+    function deleteChecklistItemFromCloud(id) {
+      if (!isCloudLive || !db || !id) return;
+      db.doc(`${TRIP_DOC_PATH}/checklist/${id}`).delete().catch(() => {});
+    }
+
+    function connectFirebase(config, isManualTest) {
+      stopCloudListeners();
+      if (!config || !config.apiKey || !config.projectId) {
+        db = null;
+        updateSyncUI(false, "로컬 모드 (Firebase 설정 미입력)");
+        return;
+      }
+      if (typeof window.firebase === "undefined" || !window.firebase.firestore) {
+        updateSyncUI(false, "오프라인 상태 (로컬 폴백 동작 중)");
+        if (isManualTest) showToast("Firebase SDK를 불러올 수 없습니다. 인터넷 연결을 확인하세요.");
+        return;
+      }
+      try {
+        let app;
+        if (window.firebase.apps && window.firebase.apps.length) {
+          app = window.firebase.app();
+        } else {
+          app = window.firebase.initializeApp(config);
+        }
+        db = window.firebase.firestore(app);
+        updateSyncUI(true, `실시간 연결됨 (${config.projectId})`);
+
+        // 1) Diary Photos live listener
+        cloudUnsubs.push(
+          db.collection(`${TRIP_DOC_PATH}/diary_photos`).onSnapshot(snap => {
+            const list = [];
+            snap.forEach(doc => list.push({ id: doc.id, ...doc.data() }));
+            diaryPhotos = list;
+            saveLocalPhotos();
+            renderTimeline();
+          }, () => {
+            updateSyncUI(false, "Firestore 권한/연결 오류 (보안 규칙 확인)");
+          })
+        );
+
+        // 2) Diary Comments live listener
+        cloudUnsubs.push(
+          db.collection(`${TRIP_DOC_PATH}/diary_comments`).onSnapshot(snap => {
+            const list = [];
+            snap.forEach(doc => list.push({ id: doc.id, ...doc.data() }));
+            diaryComments = list;
+            saveLocalComments();
+            renderTimeline();
+          }, () => {})
+        );
+
+        // 3) Shared Checklist live listener (seeds defaults on first empty connect)
+        cloudUnsubs.push(
+          db.collection(`${TRIP_DOC_PATH}/checklist`).onSnapshot(snap => {
+            if (snap.empty && !checklistSyncReady) {
+              checklistSyncReady = true;
+              checklistState.forEach(item => syncChecklistItemToCloud(item));
+              return;
+            }
+            checklistSyncReady = true;
+            const map = new Map();
+            snap.forEach(doc => map.set(doc.id, { id: doc.id, ...doc.data() }));
+            // Keep default ordering + custom items
+            const ordered = [];
+            const seen = new Set();
+            DEFAULT_CHECKLIST.forEach(def => {
+              if (map.has(def.id)) {
+                ordered.push(map.get(def.id));
+                seen.add(def.id);
+              }
+            });
+            map.forEach((val, key) => {
+              if (!seen.has(key)) ordered.unshift(val);
+            });
+            checklistState = ordered.length ? ordered : DEFAULT_CHECKLIST.map(i => ({ ...i }));
+            saveChecklist();
+            renderChecklist();
+          }, () => {})
+        );
+
+        if (isManualTest) showToast("Firestore 실시간 동기화가 연결되었습니다!");
+        renderTimeline();
+      } catch (err) {
+        db = null;
+        updateSyncUI(false, "연결 실패 (로컬 모드로 동작 중)");
+        if (isManualTest) showToast("연결 실패: " + (err.message || "설정값을 확인하세요."));
+      }
+    }
+
     // ==================== INIT ====================
+
     document.addEventListener("DOMContentLoaded", () => {
       updateDDay();
+      loadLocalDiary();
       renderHome();
       renderTimeline();
       renderBookings();
@@ -2267,16 +3105,18 @@
         const cat = document.getElementById("addCheckCat").value;
         const text = input.value.trim();
         if (!text) return;
-        checklistState.unshift({
+        const newItem = {
           id: "u_" + Date.now(),
           cat,
           title: text,
           note: "직접 추가한 항목",
           done: false,
           custom: true
-        });
+        };
+        checklistState.unshift(newItem);
         input.value = "";
         saveChecklist();
+        syncChecklistItemToCloud(newItem);
         renderChecklist();
         showToast("준비물을 추가했습니다.");
       });
@@ -2284,6 +3124,9 @@
       document.getElementById("resetChecklistBtn").addEventListener("click", () => {
         checklistState = DEFAULT_CHECKLIST.map(item => ({ ...item }));
         saveChecklist();
+        if (isCloudLive && db) {
+          checklistState.forEach(item => syncChecklistItemToCloud(item));
+        }
         renderChecklist();
         showToast("체크리스트를 기본 상태로 초기화했습니다.");
       });
@@ -2310,6 +3153,83 @@
             })
             .catch(() => {});
         });
+      }
+
+      // Sync Settings & Lightbox Modal bindings
+      const syncModal = document.getElementById("syncModal");
+      const lbModal = document.getElementById("lightboxModal");
+      const cfgInput = document.getElementById("firebaseConfigInput");
+      const nickInput = document.getElementById("nicknameInput");
+
+      document.getElementById("openSyncBtn").addEventListener("click", () => {
+        nickInput.value = getNickname();
+        const cur = getActiveFirebaseConfig();
+        cfgInput.value = cur ? JSON.stringify(cur, null, 2) : "";
+        syncModal.classList.add("open");
+      });
+      document.getElementById("closeSyncBtn").addEventListener("click", () => {
+        setNickname(nickInput.value);
+        syncModal.classList.remove("open");
+      });
+      syncModal.addEventListener("click", (e) => {
+        if (e.target === syncModal) {
+          setNickname(nickInput.value);
+          syncModal.classList.remove("open");
+        }
+      });
+      document.querySelectorAll("[data-nick-preset]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          nickInput.value = btn.dataset.nickPreset;
+          setNickname(btn.dataset.nickPreset);
+        });
+      });
+      document.getElementById("saveSyncConfigBtn").addEventListener("click", () => {
+        setNickname(nickInput.value);
+        const raw = cfgInput.value.trim();
+        if (!raw) {
+          showToast("닉네임을 저장했습니다 (로컬 모드).");
+          syncModal.classList.remove("open");
+          return;
+        }
+        try {
+          const parsed = parseFirebaseConfigInput(raw);
+          if (!parsed.apiKey || !parsed.projectId) {
+            showToast("apiKey와 projectId가 포함된 설정을 붙여넣어 주세요.");
+            return;
+          }
+          try { localStorage.setItem(STORAGE_FB_KEY, JSON.stringify(parsed)); } catch (_) {}
+          connectFirebase(parsed, true);
+          syncModal.classList.remove("open");
+        } catch (err) {
+          showToast("설정 파싱 오류: " + (err.message || "JSON 형식을 확인하세요."));
+        }
+      });
+      document.getElementById("disconnectSyncBtn").addEventListener("click", () => {
+        try { localStorage.removeItem(STORAGE_FB_KEY); } catch (_) {}
+        stopCloudListeners();
+        db = null;
+        cfgInput.value = "";
+        updateSyncUI(false, "로컬 모드 (브라우저 저장)");
+        renderTimeline();
+        showToast("로컬 모드로 전환했습니다.");
+      });
+
+      document.getElementById("closeLightboxBtn").addEventListener("click", () => lbModal.classList.remove("open"));
+      lbModal.addEventListener("click", (e) => {
+        if (e.target === lbModal) lbModal.classList.remove("open");
+      });
+
+      // Auto-connect if FIREBASE_CONFIG or saved localStorage config exists
+      const savedCfg = getActiveFirebaseConfig();
+      if (savedCfg) {
+        const tryConnect = () => connectFirebase(savedCfg, false);
+        if (document.readyState === "complete") {
+          setTimeout(tryConnect, 100);
+        } else {
+          window.addEventListener("load", () => setTimeout(tryConnect, 150));
+        }
+      } else {
+        updateSyncUI(false, "로컬 모드 (설정 시 실시간 동기화)");
       }
     });
   </script>

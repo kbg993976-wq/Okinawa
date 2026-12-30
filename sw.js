@@ -1,4 +1,4 @@
-const CACHE_NAME = 'okinawa-guide-v3';
+const CACHE_NAME = 'okinawa-guide-v5';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -33,10 +33,18 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
-  // Only manage same-origin assets for reliable offline launch
-  if (url.origin !== self.location.origin) return;
+  // Skip Firestore / Firebase / external SDK & API requests completely
+  if (
+    url.origin !== self.location.origin ||
+    url.hostname.includes('firestore') ||
+    url.hostname.includes('firebase') ||
+    url.hostname.includes('gstatic.com') ||
+    url.hostname.includes('googleapis.com')
+  ) {
+    return;
+  }
 
-  // Navigation requests (opening home-screen icon offline)
+  // Network-first with cache fallback for page navigation
   if (req.mode === 'navigate') {
     event.respondWith(
       fetch(req)
