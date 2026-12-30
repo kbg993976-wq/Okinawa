@@ -1,4 +1,4 @@
-const CACHE_NAME = 'okinawa-guide-v6';
+const CACHE_NAME = 'okinawa-guide-v7';
 const CORE_ASSETS = [
   './',
   './index.html',
